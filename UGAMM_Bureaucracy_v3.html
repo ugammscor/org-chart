@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bureaucracy of UGAMM</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-start: #f8fafc;
+    --bg-end: #edf2f7;
+    --ink-dark: #1e293b;
+    --toolbar-h: 42px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--bg-start) 45%, var(--bg-end) 100%);
+    color: var(--ink-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- Top toolbar ---------- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+    height: calc(var(--toolbar-h) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    display: flex; align-items: center; justify-content: space-between;
+    padding-left: 12px; padding-right: 12px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .topbar-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: #334155;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mode-switch {
+    display: flex; align-items: center; gap: 2px;
+    background: #e2e8f0; border-radius: 9999px; padding: 2px; flex-shrink: 0;
+  }
+  .mode-btn {
+    border: none; background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    color: #475569; padding: 5px 11px; border-radius: 9999px;
+    transition: background 0.15s ease, color 0.15s ease; white-space: nowrap;
+  }
+  .mode-btn.active { background: #1d4ed8; color: #fff; }
+
+  /* ---------- Desktop layout (original) ---------- */
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+
+  .title-ornament { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+  .ornament-line { position: relative; height: 1.5px; width: 110px;
+    background: linear-gradient(90deg, rgba(148,163,184,0) 0%, rgba(148,163,184,0.78) 100%); }
+  .ornament-line.right { background: linear-gradient(90deg, rgba(148,163,184,0.78) 0%, rgba(148,163,184,0) 100%); }
+  .ornament-diamond { width: 7px; height: 7px; background: #94a3b8; transform: rotate(45deg); border-radius: 1px; flex-shrink: 0; }
+
+  .chart-viewport { width: 100%; overflow-x: auto; overflow-y: visible;
+    padding: 1rem 1rem 5.5rem 1rem; display: flex; justify-content: center; -webkit-overflow-scrolling: touch; }
+  .chart-scale-wrapper { transform-origin: top center; transition: transform 0.25s ease; }
+  .org-canvas { position: relative; width: 1200px; padding: 34px 24px 44px 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 0; }
+  #connector-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  .connector-path { fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
+    transition: opacity 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease; }
+  .connector-path.dimmed { opacity: 0.14; }
+  .connector-path.highlighted { stroke-width: 2.65; filter: drop-shadow(0 0 3px rgba(15,23,42,0.16)); }
+
+  .root-frame { position: relative; z-index: 2; padding: 7px 9px; border-radius: 15px;
+    border: 1.85px solid #d4af37; background: rgba(255,255,255,0.78);
+    box-shadow: 0 8px 24px rgba(29,78,216,0.14); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .root-frame::before, .root-frame::after { content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 8px; height: 8px; border-radius: 9999px; background: linear-gradient(135deg,#f59e0b,#d4af37); box-shadow: 0 0 0 2px #fff; }
+  .root-frame::before { left: -4.5px; } .root-frame::after { right: -4.5px; }
+  .root-card { background: linear-gradient(180deg,#2563eb 0%,#1d4ed8 52%,#1e40af 100%); color: #fff;
+    border-radius: 11px; padding: 13px 38px; text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 14px rgba(30,64,175,0.3); cursor: pointer; }
+  .root-frame:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(29,78,216,0.24); }
+
+  .row-middle { position: relative; z-index: 2; margin-top: 46px; width: 100%;
+    display: flex; justify-content: space-between; align-items: flex-start; padding: 0 8px; }
+  .row-bottom { position: relative; z-index: 2; margin-top: 66px; width: 100%;
+    display: flex; justify-content: space-between; align-items: flex-start; padding: 0 8px; }
+  .branch-group { display: flex; flex-direction: column; align-items: center; transition: opacity 0.25s ease; }
+  .branch-group.dimmed { opacity: 0.24; }
+
+  .leader-card { min-width: 108px; padding: 10px 14px; border-radius: 11px; color: #fff; text-align: center;
+    box-shadow: 0 5px 14px rgba(15,23,42,0.14), inset 0 1px 0 rgba(255,255,255,0.3); cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease; position: relative; z-index: 3; }
+  .leader-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15,23,42,0.22), inset 0 1px 0 rgba(255,255,255,0.38); }
+  .leader-name { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.3; }
+  .leader-title { font-size: 0.73rem; font-weight: 500; opacity: 0.95; letter-spacing: 0.04em; margin-top: 2px; white-space: nowrap; }
+
+  .dept-list { margin-top: 36px; display: flex; gap: 8px; justify-content: center; align-items: stretch; }
+  .dept-card { writing-mode: vertical-rl; text-orientation: upright; padding: 12px 7px;
+    min-width: 36px; min-height: 122px; border-radius: 10px; border-width: 1.6px; border-style: solid;
+    display: flex; align-items: center; justify-content: flex-start; font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.08em; line-height: 1.15;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.07), inset 0 1px 0 rgba(255,255,255,0.78);
+    cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    position: relative; z-index: 3; user-select: none; }
+  .dept-card:hover { transform: translateY(-4px); box-shadow: 0 10px 18px rgba(15,23,42,0.14); filter: brightness(0.98); }
+
+  .standalone-card { writing-mode: vertical-rl; text-orientation: upright; padding: 13px 9px;
+    min-width: 42px; min-height: 140px; border-radius: 10px; border-width: 1.8px; border-style: solid;
+    display: flex; align-items: center; justify-content: center; font-size: 0.93rem; font-weight: 700;
+    letter-spacing: 0.13em;
+    box-shadow: 0 5px 12px rgba(15,23,42,0.09), inset 0 1px 0 rgba(255,255,255,0.8);
+    cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease; position: relative; z-index: 3; }
+  .standalone-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(15,23,42,0.16); }
+
+  .has-tier4::after { content: ''; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 6px; border-radius: 9999px; background: currentColor; opacity: 0.5; }
+
+  .theme-orange .leader-card { background: linear-gradient(180deg,#f59e0b 0%,#d97706 60%,#b45309 100%); }
+  .theme-orange .dept-card { background: linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%); border-color: #d97706; color: #78350f; }
+  .theme-teal .leader-card { background: linear-gradient(180deg,#14b8a6 0%,#0d9488 100%); }
+  .theme-teal .dept-card { background: linear-gradient(180deg,#f0fdfa 0%,#ccfbf1 100%); border-color: #0d9488; color: #134e4a; }
+  .theme-emerald .leader-card { background: linear-gradient(180deg,#10b981 0%,#059669 100%); }
+  .theme-emerald .dept-card { background: linear-gradient(180deg,#ecfdf5 0%,#d1fae5 100%); border-color: #059669; color: #064e3b; }
+  .theme-purple .leader-card { background: linear-gradient(180deg,#8b5cf6 0%,#7c3aed 100%); }
+  .theme-purple .dept-card { background: linear-gradient(180deg,#f5f3ff 0%,#ede9fe 100%); border-color: #7c3aed; color: #4c1d95; }
+  .theme-cyan .leader-card { background: linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%); }
+  .theme-cyan .dept-card { background: linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%); border-color: #0284c7; color: #0c4a6e; }
+  .theme-indigo .standalone-card { background: linear-gradient(180deg,#eef2ff 0%,#e0e7ff 100%); border-color: #6366f1; color: #312e81; }
+  .theme-slate .standalone-card { background: linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%); border-color: #475569; color: #1e293b; }
+  .theme-bluegray .standalone-card { background: linear-gradient(180deg,#f1f5f9 0%,#dbeafe 100%); border-color: #3b82f6; color: #1e3a8a; }
+  .theme-rose .leader-card { background: linear-gradient(180deg,#f43f5e 0%,#e11d48 60%,#be123c 100%); }
+  .theme-rose .dept-card { background: linear-gradient(180deg,#fff1f2 0%,#ffe4e6 100%); border-color: #e11d48; color: #881337; }
+  .theme-dark-teal .leader-card { background: linear-gradient(180deg,#0d9488 0%,#115e59 100%); }
+  .theme-dark-teal .dept-card { background: linear-gradient(180deg,#f0fdfa 0%,#ccfbf1 100%); border-color: #115e59; color: #134e4a; }
+  .theme-crimson .leader-card { background: linear-gradient(180deg,#be123c 0%,#9f1239 60%,#881337 100%); }
+  .theme-crimson .dept-card { background: linear-gradient(180deg,#fdf2f8 0%,#fce7f3 100%); border-color: #9f1239; color: #831843; }
+
+  .zoom-controls { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+    display: flex; align-items: center; gap: 0.25rem; background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px); border: 1px solid #cbd5e1; border-radius: 9999px;
+    padding: 0.35rem 0.6rem; box-shadow: 0 10px 26px rgba(15,23,42,0.12); }
+  .zoom-btn { padding: 0.38rem 0.72rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600;
+    color: #334155; background: transparent; border: none; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease; white-space: nowrap; font-family: inherit; }
+  .zoom-btn:hover { background: #e2e8f0; color: #0f172a; }
+  .zoom-btn.primary { background: #1d4ed8; color: #fff; }
+  .zoom-btn.primary:hover { background: #1e40af; }
+  .zoom-readout { font-size: 0.78rem; font-weight: 700; color: #475569; min-width: 44px;
+    text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Mobile tree ---------- */
+  .mobile-wrap {
+    padding: calc(var(--toolbar-h) + env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 40px);
+  }
+  .m-canvas { position: relative; width: 100%; }
+  #m-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  .m-node { position: relative; z-index: 1; }
+
+  .m-root {
+    display: flex; justify-content: center; margin-bottom: 0;
+  }
+  .m-root-card {
+    background: linear-gradient(180deg,#2563eb 0%,#1d4ed8 52%,#1e40af 100%);
+    color: #fff; border-radius: 14px; padding: 12px 30px; text-align: center;
+    box-shadow: 0 6px 18px rgba(30,64,175,0.28); border: 1.5px solid #d4af37;
+    cursor: pointer;
+  }
+  .m-root-card .n { font-size: 19px; font-weight: 700; letter-spacing: 0.14em; }
+  .m-root-card .t { font-size: 12px; font-weight: 500; opacity: 0.95; letter-spacing: 0.16em; margin-top: 2px; }
+
+  .m-branch { margin-top: 0; }
+  .m-leader-row { display: flex; justify-content: center; }
+  .m-leader {
+    color: #fff; border-radius: 12px; padding: 10px 18px; text-align: center; min-width: 150px;
+    box-shadow: 0 5px 14px rgba(15,23,42,0.16), inset 0 1px 0 rgba(255,255,255,0.3);
+    cursor: pointer;
+  }
+  .m-leader .n { font-size: 16px; font-weight: 700; letter-spacing: 0.1em; }
+  .m-leader .t { font-size: 11.5px; font-weight: 500; opacity: 0.95; letter-spacing: 0.05em; margin-top: 1px; }
+
+  .m-depts { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0 6px; }
+  .m-dept {
+    border-radius: 11px; border-width: 1.5px; border-style: solid;
+    padding: 12px 14px; font-size: 14.5px; font-weight: 600; letter-spacing: 0.03em;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 3px 9px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+    cursor: pointer; min-height: 46px;
+  }
+  .m-dept .dot { width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: 0.55; flex-shrink: 0; }
+  .m-standalone {
+    border-radius: 12px; border-width: 1.6px; border-style: solid;
+    padding: 13px 16px; font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 11px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    cursor: pointer; min-height: 48px;
+  }
+  .m-section-gap { height: 26px; }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,0.44);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-backdrop.open { display: flex; animation: fadeIn 0.18s ease-out; }
+  .modal-panel { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; background: #fff;
+    border-radius: 16px; box-shadow: 0 24px 48px rgba(15,23,42,0.24); animation: slideUp 0.2s ease-out;
+    -webkit-overflow-scrolling: touch; }
+  .tier4-toggle-icon { transition: transform 0.2s ease; }
+  .tier4-toggle-icon.open { transform: rotate(180deg); }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  /* ---------- Mode switching ---------- */
+  body.mode-desktop .desktop-only { display: block; }
+  body.mode-desktop .mobile-only { display: none; }
+  body.mode-mobile .desktop-only { display: none; }
+  body.mode-mobile .mobile-only { display: block; }
+  body.mode-mobile .zoom-controls { display: none; }
+
+  /* mobile modal full-ish screen */
+  body.mode-mobile .modal-backdrop { padding: 0; align-items: flex-end; }
+  body.mode-mobile .modal-panel {
+    max-width: none; width: 100%; max-height: 92vh; border-radius: 18px 18px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .zoom-controls, .modal-backdrop, .topbar { display: none !important; }
+    .chart-viewport { overflow: visible !important; padding: 0 !important; display: flex; justify-content: center; }
+    .chart-scale-wrapper { transform: scale(0.84) !important; transform-origin: top center !important; }
+  }
+</style>
+</head>
+<body class="mode-desktop">
+
+<!-- Top bar with mode switch -->
+<div class="topbar">
+  <div class="topbar-title">街坊總會 · 組織架構</div>
+  <div class="mode-switch" role="group" aria-label="顯示模式">
+    <button type="button" class="mode-btn" id="btnMobileMode">手機版</button>
+    <button type="button" class="mode-btn active" id="btnDesktopMode">電腦版</button>
+  </div>
+</div>
+
+<!-- ================= DESKTOP ================= -->
+<main class="desktop-only" style="padding-top:calc(var(--toolbar-h) + env(safe-area-inset-top));">
+  <div class="chart-viewport" id="chartViewport">
+    <div class="chart-scale-wrapper" id="scaleWrapper">
+      <div class="org-canvas" id="orgCanvas">
+        <svg id="connector-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <div class="root-frame" id="rootNode" data-branch="root">
+          <div class="root-card" data-role="leader" data-name="江旭純" data-title="秘書長" data-supervisor="理事長 / 理事會" data-color="#1d4ed8" data-units="統籌秘書處全體分支及直屬單位">
+            <div class="text-[21px] font-bold tracking-[0.18em] leading-tight pl-[0.18em]">江旭純</div>
+            <div class="text-[13px] font-medium tracking-[0.22em] opacity-95 mt-0.5 pl-[0.22em]">秘書長</div>
+          </div>
+        </div>
+
+        <section class="row-middle" id="middleRow">
+          <div class="branch-group theme-orange" data-branch="m1" data-color="#d97706">
+            <div class="leader-card" data-role="leader" data-name="魯倩儀" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="財務部、財務委員會">
+              <div class="leader-name">魯倩儀</div><div class="leader-title">副秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="財務部" data-title="轄下部門" data-supervisor="魯倩儀（副秘書長）">財務部</div>
+              <div class="dept-card" data-role="dept" data-name="財務委員會" data-title="轄下委員會" data-supervisor="魯倩儀（副秘書長）">財務委員會</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-teal" data-branch="m2" data-color="#0d9488">
+            <div class="leader-card" data-role="leader" data-name="吳海欣" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="人力資源部">
+              <div class="leader-name">吳海欣</div><div class="leader-title">副秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="人力資源部" data-title="轄下部門" data-supervisor="吳海欣（副秘書長）">人力資源部</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-emerald" data-branch="m3" data-color="#059669">
+            <div class="leader-card" data-role="leader" data-name="程順明" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="行政辦公室、中區工作委員會、中區社區組織、大廈工作委員會">
+              <div class="leader-name">程順明</div><div class="leader-title">副秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="行政辦公室" data-title="轄下部門" data-supervisor="程順明（副秘書長）">行政辦公室</div>
+              <div class="dept-card" data-role="dept" data-name="中區工作委員會" data-title="轄下委員會" data-supervisor="程順明（副秘書長）">中區工作委員會</div>
+              <div class="dept-card" data-role="dept" data-name="中區社區組織" data-title="轄下單位" data-supervisor="程順明（副秘書長）">中區社區組織</div>
+              <div class="dept-card" data-role="dept" data-name="大廈工作委員會" data-title="轄下委員會" data-supervisor="程順明（副秘書長）">大廈工作委員會</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-purple" data-branch="m4" data-color="#7c3aed">
+            <div class="leader-card" data-role="leader" data-name="田翼" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="廣東辦事處">
+              <div class="leader-name">田翼</div><div class="leader-title">副秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="廣東辦事處" data-title="轄下辦事處" data-supervisor="田翼（副秘書長）">廣東辦事處</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-cyan" data-branch="m5" data-color="#0284c7">
+            <div class="leader-card" data-role="leader" data-name="林敏芝" data-title="副理事長" data-supervisor="江旭純（秘書長）" data-units="社會服務辦公室、社會服務委員會">
+              <div class="leader-name">林敏芝</div><div class="leader-title">副理事長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="社會服務辦公室" data-title="轄下部門" data-supervisor="林敏芝（副理事長）">社會服務辦公室</div>
+              <div class="dept-card" data-role="dept" data-name="社會服務委員會" data-title="轄下委員會" data-supervisor="林敏芝（副理事長）">社會服務委員會</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-indigo" data-branch="m6" data-color="#6366f1">
+            <div class="standalone-card" data-role="standalone" data-name="政策研究室" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">政策研究室</div>
+          </div>
+
+          <div class="branch-group theme-slate" data-branch="m7" data-color="#475569">
+            <div class="standalone-card" data-role="standalone" data-name="資訊管理部" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">資訊管理部</div>
+          </div>
+
+          <div class="branch-group theme-bluegray" data-branch="m8" data-color="#3b82f6">
+            <div class="standalone-card" data-role="standalone" data-name="宣傳部" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">宣傳部</div>
+          </div>
+        </section>
+
+        <section class="row-bottom" id="bottomRow">
+          <div class="branch-group theme-rose" data-branch="b1" data-color="#e11d48">
+            <div class="leader-card" data-role="leader" data-name="鄧文基" data-title="北區辦事處主任" data-supervisor="江旭純（秘書長）" data-units="北區辦事處、北區工作委員會、北區社區組織">
+              <div class="leader-name">鄧文基</div><div class="leader-title">北區辦事處主任</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="北區辦事處" data-title="轄下辦事處" data-supervisor="鄧文基（北區辦事處主任）">北區辦事處</div>
+              <div class="dept-card" data-role="dept" data-name="北區工作委員會" data-title="轄下委員會" data-supervisor="鄧文基（北區辦事處主任）">北區工作委員會</div>
+              <div class="dept-card" data-role="dept" data-name="北區社區組織" data-title="轄下單位" data-supervisor="鄧文基（北區辦事處主任）">北區社區組織</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-orange" data-branch="b2" data-color="#d97706">
+            <div class="leader-card" data-role="leader" data-name="劉秀珍" data-title="中區辦事處主任" data-supervisor="江旭純（秘書長）" data-units="中區辦事處">
+              <div class="leader-name">劉秀珍</div><div class="leader-title">中區辦事處主任</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="中區辦事處" data-title="轄下辦事處" data-supervisor="劉秀珍（中區辦事處主任）">中區辦事處</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-emerald" data-branch="b3" data-color="#059669">
+            <div class="leader-card" data-role="leader" data-name="曾家樺" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="南區辦事處、南區工作委員會、南區社區組織">
+              <div class="leader-name">曾家樺</div><div class="leader-title">助理秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="南區辦事處" data-title="轄下辦事處" data-supervisor="曾家樺（助理秘書長）">南區辦事處</div>
+              <div class="dept-card" data-role="dept" data-name="南區工作委員會" data-title="轄下委員會" data-supervisor="曾家樺（助理秘書長）">南區工作委員會</div>
+              <div class="dept-card" data-role="dept" data-name="南區社區組織" data-title="轄下單位" data-supervisor="曾家樺（助理秘書長）">南區社區組織</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-purple" data-branch="b4" data-color="#7c3aed">
+            <div class="leader-card" data-role="leader" data-name="陳銘祺" data-title="離島辦事處主任" data-supervisor="江旭純（秘書長）" data-units="離島辦事處、離島工作委員會、離島社區組織">
+              <div class="leader-name">陳銘祺</div><div class="leader-title">離島辦事處主任</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="離島辦事處" data-title="轄下辦事處" data-supervisor="陳銘祺（離島辦事處主任）">離島辦事處</div>
+              <div class="dept-card" data-role="dept" data-name="離島工作委員會" data-title="轄下委員會" data-supervisor="陳銘祺（離島辦事處主任）">離島工作委員會</div>
+              <div class="dept-card" data-role="dept" data-name="離島社區組織" data-title="轄下單位" data-supervisor="陳銘祺（離島辦事處主任）">離島社區組織</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-cyan" data-branch="b5" data-color="#0284c7">
+            <div class="leader-card" data-role="leader" data-name="張淑玲" data-title="副理事長" data-supervisor="江旭純（秘書長）" data-units="群力智庫中心">
+              <div class="leader-name">張淑玲</div><div class="leader-title">副理事長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="群力智庫中心" data-title="轄下單位" data-supervisor="張淑玲（副理事長）">群力智庫中心</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-dark-teal" data-branch="b6" data-color="#0d9488">
+            <div class="leader-card" data-role="leader" data-name="張婉思" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="青年事務委員會、公民教育委員會、職工福利部、社青—街青—義總">
+              <div class="leader-name">張婉思</div><div class="leader-title">助理秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="青年事務委員會" data-title="轄下委員會" data-supervisor="張婉思（助理秘書長）">青年事務委員會</div>
+              <div class="dept-card" data-role="dept" data-name="公民教育委員會" data-title="轄下委員會" data-supervisor="張婉思（助理秘書長）">公民教育委員會</div>
+              <div class="dept-card" data-role="dept" data-name="職工福利部" data-title="轄下部門" data-supervisor="張婉思（助理秘書長）">職工福利部</div>
+              <div class="dept-card" data-role="dept" data-name="社青—街青—義總" data-title="轄下單位" data-supervisor="張婉思（助理秘書長）">社青—街青—義總</div>
+            </div>
+          </div>
+
+          <div class="branch-group theme-crimson" data-branch="b7" data-color="#9f1239">
+            <div class="leader-card" data-role="leader" data-name="傅宇安" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="議員辦事處">
+              <div class="leader-name">傅宇安</div><div class="leader-title">助理秘書長</div>
+            </div>
+            <div class="dept-list">
+              <div class="dept-card" data-role="dept" data-name="議員辦事處" data-title="轄下辦事處" data-supervisor="傅宇安（助理秘書長）">議員辦事處</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="zoom-controls" aria-label="縮放與列印控制">
+    <button type="button" class="zoom-btn" id="btnZoomOut" title="縮小">縮小</button>
+    <span class="zoom-readout" id="zoomReadout">100%</span>
+    <button type="button" class="zoom-btn" id="btnZoomIn" title="放大">放大</button>
+    <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
+    <button type="button" class="zoom-btn" id="btnZoomReset" title="重設大小">重設大小</button>
+    <button type="button" class="zoom-btn primary ml-1" id="btnPrint" title="列印或匯出橫向 A4 PDF">列印 / 匯出 PDF</button>
+  </div>
+</main>
+
+<!-- ================= MOBILE ================= -->
+<div class="mobile-only">
+  <div class="mobile-wrap">
+    <div class="m-canvas" id="mCanvas">
+      <svg id="m-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="mTree"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal-panel">
+    <div id="modalHeader" class="px-5 py-3.5 text-white flex items-center justify-between sticky top-0 z-10" style="background:#1d4ed8;">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" id="modalBackBtn" class="hidden shrink-0 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-base leading-none transition" title="返回上一層單位" aria-label="返回上一層單位">&#8592;</button>
+        <div class="min-w-0">
+          <div id="modalTitleBadge" class="text-[11px] font-medium tracking-widest opacity-90 mb-0.5">職稱</div>
+          <h2 id="modalName" class="text-lg font-bold tracking-wider truncate">姓名或單位</h2>
+        </div>
+      </div>
+      <button type="button" id="modalCloseBtn" class="shrink-0 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-lg leading-none transition" aria-label="關閉">&times;</button>
+    </div>
+
+    <div class="p-5 text-sm text-slate-700 space-y-4">
+      <div id="leaderDetailsSection" class="space-y-3.5">
+        <div class="flex items-start gap-3">
+          <span class="shrink-0 font-semibold text-slate-500 w-20">直屬主管</span>
+          <span id="modalSupervisor" class="font-medium text-slate-900">江旭純（秘書長）</span>
+        </div>
+        <div class="flex items-start gap-3" id="modalUnitsRow">
+          <span class="shrink-0 font-semibold text-slate-500 w-20">轄下部門</span>
+          <span id="modalUnits" class="text-slate-800 leading-relaxed">無</span>
+        </div>
+        <div class="flex items-start gap-3 pt-2 border-t border-slate-100">
+          <span class="shrink-0 font-semibold text-slate-500 w-20">所屬層級</span>
+          <span id="modalTier" class="text-slate-600">秘書處核心管理層</span>
+        </div>
+      </div>
+
+      <div id="deptDetailsSection" class="hidden space-y-3">
+        <div id="deptDetailsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="fieldDirector" class="bg-slate-50 rounded-lg p-3 border border-slate-100 hidden">
+            <div id="labelDirector" class="text-xs font-semibold text-slate-500 mb-0.5">主任</div>
+            <div id="modalDirector" class="font-medium text-slate
