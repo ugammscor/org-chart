@@ -1,593 +1,1906 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>澳門社服機構總會 — 組織架構</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f4f6f9;color:#1e293b;-webkit-text-size-adjust:100%}
-/* ===== 頂部工具列 ===== */
-#topbar{position:fixed;top:0;left:0;right:0;height:44px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:9999;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-#topbar .brand{font-size:13px;font-weight:600;color:#334155;letter-spacing:.02em}
-#modeToggle{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;padding:5px 12px;border-radius:16px;cursor:pointer;font-family:inherit}
-#modeToggle:active{background:#e2e8f0}
-/* ===== 版面容器 ===== */
-#wrap{padding-top:44px}
-.desktop-only{display:block}
-.mobile-only{display:none}
-body.mobile-mode .desktop-only{display:none!important}
-body.mobile-mode .mobile-only{display:block!important}
-body.desktop-mode .mobile-only{display:none!important}
-body.desktop-mode .desktop-only{display:block!important}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>澳門街坊會聯合總會組織架構 (Bureaucracy of UGAMM)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Noto Sans TC Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #f8fafc;
+      --bg-end: #edf2f7;
+      --ink-dark: #1e293b;
+      --line-default: #64748b;
+    }
 
-/* ===== 電腦版 ===== */
-.desk-canvas{width:1320px;margin:0 auto;padding:28px 20px 60px}
-.desk-title{text-align:center;font-size:22px;font-weight:700;color:#1e293b;margin-bottom:4px}
-.desk-sub{text-align:center;font-size:13px;color:#64748b;margin-bottom:18px}
-.desk-tools{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
-.desk-tools button{border:1px solid #cbd5e1;background:#fff;color:#475569;font-size:12px;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:inherit}
-.desk-tools button:hover{background:#f1f5f9}
-#svgBox{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
-#svgBox svg{display:block;width:100%;height:auto}
-.node-card{cursor:pointer}
-.node-card rect{transition:filter .15s}
-.node-card:hover rect{filter:brightness(.97)}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* ===== 手機版 ===== */
-.mob-wrap{padding:14px 12px 80px}
-.mob-title{text-align:center;font-size:17px;font-weight:700;color:#1e293b;margin-bottom:2px}
-.mob-sub{text-align:center;font-size:11px;color:#94a3b8;margin-bottom:16px}
-.tree{position:relative;padding-left:0}
-.tnode{position:relative;margin-bottom:10px}
-.tnode-inner{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.tnode-inner:active{background:#f8fafc}
-.tnode-main{flex:1;min-width:0}
-.tnode-name{font-size:14px;font-weight:600;color:#1e293b;line-height:1.35}
-.tnode-role{font-size:11px;color:#94a3b8;margin-top:2px}
-.tnode-badge{font-size:10px;color:#64748b;background:#f1f5f9;border-radius:10px;padding:2px 8px;white-space:nowrap;flex-shrink:0}
-.tnode-arrow{font-size:16px;color:#cbd5e1;flex-shrink:0;transition:transform .2s}
-.tnode.open .tnode-arrow{transform:rotate(90deg);color:#64748b}
-.tchildren{overflow:hidden;max-height:0;transition:max-height .25s ease;margin-left:16px;border-left:2px solid #e2e8f0;padding-left:12px}
-.tnode.open>.tchildren{max-height:4000px}
-.tleaf{background:#fff;border:1px solid #eef2f7;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13px;color:#334155;display:flex;align-items:center;gap:8px}
-.tleaf::before{content:"";width:6px;height:6px;border-radius:50%;background:#94a3b8;flex-shrink:0}
-.tleaf.clickable{cursor:pointer}
-.tleaf.clickable:active{background:#f8fafc}
-.tleaf .tleaf-name{flex:1;line-height:1.4}
-.tleaf .tleaf-more{font-size:11px;color:#2563eb;flex-shrink:0}
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: #f4f7fb;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-/* ===== Modal ===== */
-.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:10000;display:none;align-items:flex-end;justify-content:center}
-.modal-mask.show{display:flex}
-.modal-box{background:#fff;width:100%;max-width:560px;max-height:82vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;animation:slideUp .22s ease}
-@keyframes slideUp{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
-.modal-head{padding:14px 16px;border-bottom:1px solid #eef2f7;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.modal-head h3{font-size:15px;font-weight:700;color:#1e293b;line-height:1.3}
-.modal-close{border:none;background:#f1f5f9;color:#64748b;width:28px;height:28px;border-radius:50%;font-size:15px;cursor:pointer;flex-shrink:0;margin-left:10px}
-.modal-body{padding:14px 16px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.modal-role{font-size:12px;color:#64748b;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #e2e8f0}
-.modal-sec-title{font-size:12px;font-weight:700;color:#475569;margin:14px 0 8px;letter-spacing:.03em}
-.modal-sec-title:first-child{margin-top:0}
-.modal-list{list-style:none}
-.modal-list li{font-size:13px;color:#334155;line-height:1.55;padding:7px 0 7px 16px;position:relative;border-bottom:1px solid #f8fafc}
-.modal-list li::before{content:"";position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:#93c5fd}
-.modal-empty{font-size:13px;color:#94a3b8;text-align:center;padding:20px 0}
+    /* ==================== TREE LIST (MOBILE) STYLES ==================== */
+    .tree-guide-line {
+      position: relative;
+    }
+    .tree-guide-line::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 14px;
+      width: 1.5px;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
 
-@media print{
-  #topbar,.modal-mask{display:none!important}
-  #wrap{padding-top:0}
-  body{background:#fff}
-}
-</style>
+    .tree-child-line {
+      position: relative;
+    }
+    .tree-child-line::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 0;
+      bottom: 14px;
+      width: 1.5px;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+      opacity: 0;
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .chevron-icon {
+      transition: transform 0.24s ease;
+    }
+    .chevron-icon.rotated {
+      transform: rotate(180deg);
+    }
+
+    /* ==================== DESKTOP CHART STYLES ==================== */
+    .desktop-chart-bg {
+      background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--bg-start) 45%, var(--bg-end) 100%);
+    }
+
+    .chart-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 1.25rem 1rem 6rem 1rem;
+      display: flex;
+      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chart-scale-wrapper {
+      transform-origin: top center;
+      transition: transform 0.22s ease;
+    }
+
+    .org-canvas {
+      position: relative;
+      width: 1320px;
+      padding: 18px 24px 44px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    #connector-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .connector-path {
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+    }
+
+    .connector-path.dimmed {
+      opacity: 0.14;
+    }
+
+    .connector-path.highlighted {
+      stroke-width: 2.65;
+      filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.16));
+    }
+
+    /* Root Secretary General Node */
+    .root-frame {
+      position: relative;
+      z-index: 2;
+      padding: 7px 9px;
+      border-radius: 15px;
+      border: 1.85px solid #d4af37;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .root-frame::before,
+    .root-frame::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f59e0b, #d4af37);
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    .root-frame::before { left: -4.5px; }
+    .root-frame::after { right: -4.5px; }
+
+    .root-card {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 52%, #1e40af 100%);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 13px 38px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(30, 64, 175, 0.3);
+      cursor: pointer;
+    }
+
+    .root-frame:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.24);
+    }
+
+    .row-middle {
+      position: relative;
+      z-index: 2;
+      margin-top: 58px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0 8px;
+    }
+
+    .row-bottom {
+      position: relative;
+      z-index: 2;
+      margin-top: 74px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0 8px;
+    }
+
+    .branch-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .branch-group.dimmed {
+      opacity: 0.24;
+    }
+
+    .leader-card {
+      min-width: 118px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      z-index: 3;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .leader-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+    }
+
+    .leader-title {
+      font-size: 0.77rem;
+      font-weight: 500;
+      opacity: 0.95;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .dept-list {
+      margin-top: 40px;
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .dept-card {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      padding: 13px 8px;
+      min-width: 39px;
+      min-height: 128px;
+      border-radius: 10px;
+      border-width: 1.6px;
+      border-style: solid;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      line-height: 1.15;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      position: relative;
+      z-index: 3;
+      user-select: none;
+    }
+
+    .dept-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.14);
+      filter: brightness(0.98);
+    }
+
+    .standalone-card {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      padding: 14px 10px;
+      min-width: 44px;
+      min-height: 146px;
+      border-radius: 10px;
+      border-width: 1.8px;
+      border-style: solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      z-index: 3;
+    }
+
+    .standalone-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.16);
+    }
+
+    .has-tier4::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    /* Harmonized Color Themes */
+    .theme-orange .leader-card { background: linear-gradient(180deg, #f59e0b 0%, #d97706 60%, #b45309 100%); }
+    .theme-orange .dept-card { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #d97706; color: #78350f; }
+
+    .theme-teal .leader-card { background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%); }
+    .theme-teal .dept-card { background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%); border-color: #0d9488; color: #134e4a; }
+
+    .theme-emerald .leader-card { background: linear-gradient(180deg, #10b981 0%, #059669 100%); }
+    .theme-emerald .dept-card { background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border-color: #059669; color: #064e3b; }
+
+    .theme-purple .leader-card { background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%); }
+    .theme-purple .dept-card { background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%); border-color: #7c3aed; color: #4c1d95; }
+
+    .theme-cyan .leader-card { background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); }
+    .theme-cyan .dept-card { background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #0284c7; color: #0c4a6e; }
+
+    .theme-indigo .standalone-card { background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #6366f1; color: #312e81; }
+    .theme-slate .standalone-card { background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); border-color: #475569; color: #1e293b; }
+    .theme-bluegray .standalone-card { background: linear-gradient(180deg, #f1f5f9 0%, #dbeafe 100%); border-color: #3b82f6; color: #1e3a8a; }
+
+    .theme-rose .leader-card { background: linear-gradient(180deg, #f43f5e 0%, #e11d48 60%, #be123c 100%); }
+    .theme-rose .dept-card { background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%); border-color: #e11d48; color: #881337; }
+
+    .theme-dark-teal .leader-card { background: linear-gradient(180deg, #0d9488 0%, #115e59 100%); }
+    .theme-dark-teal .dept-card { background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%); border-color: #115e59; color: #134e4a; }
+
+    .theme-crimson .leader-card { background: linear-gradient(180deg, #be123c 0%, #9f1239 60%, #881337 100%); }
+    .theme-crimson .dept-card { background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%); border-color: #9f1239; color: #831843; }
+
+    /* Bottom-right Toolbar */
+    .zoom-controls {
+      position: fixed;
+      right: 1.25rem;
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 0.35rem 0.6rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+    }
+
+    .zoom-btn {
+      padding: 0.38rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .zoom-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .zoom-btn.primary { background: #1d4ed8; color: #ffffff; }
+    .zoom-btn.primary:hover { background: #1e40af; color: #ffffff; }
+
+    .zoom-readout {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modal Backdrop & Card */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    .tier4-toggle-icon {
+      transition: transform 0.2s ease;
+    }
+    .tier4-toggle-icon.open {
+      transform: rotate(180deg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .chart-viewport { justify-content: flex-start; }
+      .zoom-controls { right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); padding: 0.3rem 0.5rem; }
+    }
+
+    /* Print / Export PDF Styling */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #topNavbar,
+      #treeViewContainer,
+      .zoom-controls,
+      .modal-backdrop {
+        display: none !important;
+      }
+      #desktopChartContainer {
+        display: block !important;
+      }
+      .chart-viewport {
+        overflow: visible !important;
+        padding: 0 !important;
+        display: flex;
+        justify-content: center;
+      }
+      .chart-scale-wrapper {
+        transform: scale(0.76) !important;
+        transform-origin: top center !important;
+      }
+    }
+  </style>
 </head>
-<body class="mobile-mode">
+<body>
 
-<div id="topbar">
-  <span class="brand">組織架構</span>
-  <button id="modeToggle">切換電腦版</button>
-</div>
-
-<div id="wrap">
-
-<!-- ==================== 電腦版 ==================== -->
-<div class="desktop-only">
-  <div class="desk-canvas">
-    <h1 class="desk-title">澳門社服機構總會 — 組織架構</h1>
-    <p class="desk-sub">點擊任何節點查看詳細單位</p>
-    <div class="desk-tools">
-      <button onclick="zoomIn()">放大</button>
-      <button onclick="zoomOut()">縮小</button>
-      <button onclick="window.print()">列印／匯出 PDF</button>
+  <!-- Sticky Top Navigation Bar -->
+  <nav id="topNavbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+        <span class="font-bold text-slate-800 text-[16px] tracking-wide truncate">組織架構</span>
+      </div>
+      <button type="button" id="viewToggleBtn"
+        class="shrink-0 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-semibold border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 shadow-sm transition">
+        <span id="viewToggleText">切換電腦版</span>
+      </button>
     </div>
-    <div id="svgBox"></div>
-  </div>
-</div>
+  </nav>
 
-<!-- ==================== 手機版 ==================== -->
-<div class="mobile-only">
-  <div class="mob-wrap">
-    <h1 class="mob-title">澳門社服機構總會</h1>
-    <p class="mob-sub">組織架構 · 點擊展開</p>
-    <div class="tree" id="mobileTree"></div>
-  </div>
-</div>
+  <!-- ==================== 1. TREE LIST (MOBILE) VIEW ==================== -->
+  <div id="treeViewContainer" class="min-h-[calc(100vh-3.5rem)] pb-16">
+    <div class="max-w-2xl mx-auto px-4 pt-6">
+      <!-- Header -->
+      <header class="text-center mb-5">
+        <h1 class="text-[22px] sm:text-2xl font-bold text-slate-800 tracking-wider">澳門街坊會聯合總會</h1>
+        <p class="text-[13px] text-slate-500 mt-1 tracking-wide">組織架構 · 點擊展開</p>
+      </header>
 
-</div><!-- /wrap -->
+      <!-- Search Bar -->
+      <div class="mb-5">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18.5a7.5 7.5 0 006.15-3.85z" />
+          </svg>
+          <input type="text" id="treeSearchInput"
+            placeholder="搜尋主管、部門、社區中心名稱或人名..."
+            class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-[14px] text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition" />
+          <button type="button" id="treeSearchClear"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-sm leading-none transition"
+            aria-label="清除搜尋">&times;</button>
+        </div>
+        <div id="searchStatusText" class="hidden text-xs text-slate-500 mt-2 px-1"></div>
+      </div>
 
-<!-- ==================== Modal ==================== -->
-<div class="modal-mask" id="modalMask">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="modalTitle">—</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <!-- Tree Container (Rendered by JS) -->
+      <div id="treeRoot" class="space-y-3"></div>
     </div>
-    <div class="modal-body" id="modalBody"></div>
   </div>
-</div>
 
-<script>
-/* ============================================================
-   組織架構資料（兩版共用）
-   ============================================================ */
-const orgData = {
-  name: "秘書長",
-  role: "統籌總會整體運作",
-  children: [
-    {
-      name: "副秘書長（行政）",
-      role: "行政及人事",
-      children: [
-        { name: "行政部", role: "", detailKey: "admin" },
-        { name: "人事部", role: "", detailKey: "hr" },
-        { name: "財務部", role: "", detailKey: "finance" }
-      ]
-    },
-    {
-      name: "副秘書長（服務）",
-      role: "服務及單位協調",
-      children: [
-        { name: "社會服務部", role: "", detailKey: "social" },
-        { name: "教育服務部", role: "", detailKey: "edu" },
-        { name: "醫療服務部", role: "", detailKey: "medical" }
-      ]
-    },
-    {
-      name: "資訊管理部",
-      role: "系統開發、維護及培訓",
-      children: [
-        { name: "系統開發組", role: "", detailKey: "it-dev" },
-        { name: "設備維護組", role: "", detailKey: "it-hw" },
-        { name: "會員系統組", role: "", detailKey: "it-member" }
-      ]
-    },
-    {
-      name: "直屬單位",
-      role: "各坊會、中心、協會",
-      children: [
-        { name: "坊會聯合會", role: "", detailKey: "assoc" },
-        { name: "社區中心", role: "", detailKey: "centers" },
-        { name: "托兒所", role: "", detailKey: "childcare" },
-        { name: "日間護老中心", role: "", detailKey: "elderly" },
-        { name: "診所", role: "", detailKey: "clinic" }
-      ]
-    }
-  ]
-};
+  <!-- ==================== 2. DESKTOP CHART VIEW ==================== -->
+  <div id="desktopChartContainer" class="hidden desktop-chart-bg min-h-[calc(100vh-3.5rem)]">
+    <main class="chart-viewport" id="chartViewport">
+      <div class="chart-scale-wrapper" id="scaleWrapper">
+        <div class="org-canvas" id="orgCanvas">
 
-/* ============================================================
-   詳細資料（第 4 層條列）
-   ============================================================ */
-const deptDetailsMap = {
-  "admin": {
-    title: "行政部",
-    role: "負責總會日常行政事務",
-    sections: [
-      { title: "主要職責", items: ["公文收發及檔案管理","會議安排及紀錄","總會大樓物業管理","對外聯絡及接待"] }
-    ]
-  },
-  "hr": {
-    title: "人事部",
-    role: "人力資源管理",
-    sections: [
-      { title: "主要職責", items: ["員工招聘及入職","薪酬福利計算","員工培訓安排","考勤及假期管理"] }
-    ]
-  },
-  "finance": {
-    title: "財務部",
-    role: "財務及會計",
-    sections: [
-      { title: "主要職責", items: ["帳目處理及月結","年度預算編制","審計配合","資助申請及核銷"] }
-    ]
-  },
-  "social": {
-    title: "社會服務部",
-    role: "統籌社會服務單位",
-    sections: [
-      { title: "下轄單位類別", items: ["社區中心","家庭服務中心","青少年服務中心","長者服務單位"] }
-    ]
-  },
-  "edu": {
-    title: "教育服務部",
-    role: "統籌教育相關單位",
-    sections: [
-      { title: "下轄單位類別", items: ["托兒所","幼稚園","課餘托管","興趣班"] }
-    ]
-  },
-  "medical": {
-    title: "醫療服務部",
-    role: "統籌醫療及健康服務",
-    sections: [
-      { title: "下轄單位類別", items: ["診所","中醫服務","健康檢查","社區健康教育"] }
-    ]
-  },
-  "it-dev": {
-    title: "系統開發組",
-    role: "總會系統開發",
-    sections: [
-      { title: "主要工作", items: ["會員系統開發及維護","街坊通 APP 支援","內部系統整合","需求分析及測試"] }
-    ]
-  },
-  "it-hw": {
-    title: "設備維護組",
-    role: "硬件及採購",
-    sections: [
-      { title: "主要工作", items: ["總會大樓電腦維護","打印機及網絡設備","設備採購事務","技術支援熱線"] }
-    ]
-  },
-  "it-member": {
-    title: "會員系統組",
-    role: "會員系統專門維護",
-    sections: [
-      { title: "系統特點", items: ["各單位可自行辦理入會","每位市民限加入一個中心、一個坊會及一個灣區單位","其他跨功能單位不受限制","需處理歷史遺留永久會籍及重複入會個案"] }
-    ]
-  },
-  "assoc": {
-    title: "坊會聯合會",
-    role: "各區坊會",
-    sections: [
-      { title: "下轄坊會", items: ["XX 坊會","YY 坊會","ZZ 坊會"], note: "實際名單待補充" }
-    ]
-  },
-  "centers": {
-    title: "社區中心",
-    role: "社區服務單位",
-    sections: [
-      { title: "下轄中心", items: ["第一社區中心","第二社區中心"], note: "實際名單待補充" }
-    ]
-  },
-  "childcare": {
-    title: "托兒所",
-    role: "幼兒托管服務",
-    sections: [
-      { title: "下轄托兒所", items: ["XX 托兒所","YY 托兒所"], note: "實際名單待補充" }
-    ]
-  },
-  "elderly": {
-    title: "日間護老中心",
-    role: "長者日間照顧",
-    sections: [
-      { title: "下轄中心", items: ["XX 日間護老中心"], note: "實際名單待補充" }
-    ]
-  },
-  "clinic": {
-    title: "診所",
-    role: "基層醫療服務",
-    sections: [
-      { title: "下轄診所", items: ["XX 診所"], note: "實際名單待補充" }
-    ]
-  }
-};
+          <!-- Dynamic SVG Connector Layer -->
+          <svg id="connector-svg" xmlns="http://www.w3.org/2000/svg"></svg>
 
-/* ============================================================
-   模式切換
-   ============================================================ */
-const MODE_KEY = 'orgchart_mode';
+          <!-- Root Node -->
+          <div class="root-frame" id="rootNode" data-branch="root">
+            <div class="root-card" data-role="leader" data-name="江旭純" data-title="秘書長" data-supervisor="理事長 / 理事會" data-color="#1d4ed8" data-units="統籌秘書處全體分支及直屬單位">
+              <div class="text-[22px] font-bold tracking-[0.18em] leading-tight pl-[0.18em]">江旭純</div>
+              <div class="text-[14px] font-medium tracking-[0.22em] opacity-95 mt-0.5 pl-[0.22em]">秘書長</div>
+            </div>
+          </div>
 
-function applyMode(mode){
-  document.body.classList.remove('mobile-mode','desktop-mode');
-  document.body.classList.add(mode === 'mobile' ? 'mobile-mode' : 'desktop-mode');
-  const btn = document.getElementById('modeToggle');
-  btn.textContent = mode === 'mobile' ? '切換電腦版' : '切換手機版';
-  if(mode === 'desktop') renderDesktop();
-}
+          <!-- Middle Row (8 items: m1..m8) -->
+          <section class="row-middle" id="middleRow">
+            <!-- m1. 魯倩儀 -->
+            <div class="branch-group theme-orange" data-branch="m1" data-color="#d97706">
+              <div class="leader-card" id="leader-m1" data-role="leader" data-name="魯倩儀" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="財務部、財務委員會">
+                <div class="leader-name">魯倩儀</div>
+                <div class="leader-title">副秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-m1-1" data-role="dept" data-name="財務部" data-title="轄下部門" data-supervisor="魯倩儀（副秘書長）">財務部</div>
+                <div class="dept-card" id="dept-m1-2" data-role="dept" data-name="財務委員會" data-title="轄下委員會" data-supervisor="魯倩儀（副秘書長）">財務委員會</div>
+              </div>
+            </div>
 
-function initMode(){
-  let saved = null;
-  try{ saved = localStorage.getItem(MODE_KEY); }catch(e){}
-  if(saved === 'mobile' || saved === 'desktop'){
-    applyMode(saved);
-  }else{
-    applyMode('mobile');   /* 預設手機版 */
-  }
-}
+            <!-- m2. 吳海欣 -->
+            <div class="branch-group theme-teal" data-branch="m2" data-color="#0d9488">
+              <div class="leader-card" id="leader-m2" data-role="leader" data-name="吳海欣" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="人力資源部">
+                <div class="leader-name">吳海欣</div>
+                <div class="leader-title">副秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-m2-1" data-role="dept" data-name="人力資源部" data-title="轄下部門" data-supervisor="吳海欣（副秘書長）">人力資源部</div>
+              </div>
+            </div>
 
-document.getElementById('modeToggle').addEventListener('click', function(){
-  const isMobile = document.body.classList.contains('mobile-mode');
-  const next = isMobile ? 'desktop' : 'mobile';
-  try{ localStorage.setItem(MODE_KEY, next); }catch(e){}
-  applyMode(next);
-});
+            <!-- m3. 程順明 -->
+            <div class="branch-group theme-emerald" data-branch="m3" data-color="#059669">
+              <div class="leader-card" id="leader-m3" data-role="leader" data-name="程順明" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="行政辦公室、中區工作委員會、中區社區組織、大廈工作委員會">
+                <div class="leader-name">程順明</div>
+                <div class="leader-title">副秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-m3-1" data-role="dept" data-name="行政辦公室" data-title="轄下部門" data-supervisor="程順明（副秘書長）">行政辦公室</div>
+                <div class="dept-card" id="dept-m3-2" data-role="dept" data-name="中區工作委員會" data-title="轄下委員會" data-supervisor="程順明（副秘書長）">中區工作委員會</div>
+                <div class="dept-card" id="dept-m3-3" data-role="dept" data-name="中區社區組織" data-title="轄下單位" data-supervisor="程順明（副秘書長）">中區社區組織</div>
+                <div class="dept-card" id="dept-m3-4" data-role="dept" data-name="大廈工作委員會" data-title="轄下委員會" data-supervisor="程順明（副秘書長）">大廈工作委員會</div>
+              </div>
+            </div>
 
-/* ============================================================
-   電腦版 SVG 繪製
-   ============================================================ */
-let currentScale = 1;
+            <!-- m4. 田翼 -->
+            <div class="branch-group theme-purple" data-branch="m4" data-color="#7c3aed">
+              <div class="leader-card" id="leader-m4" data-role="leader" data-name="田翼" data-title="副秘書長" data-supervisor="江旭純（秘書長）" data-units="廣東辦事處">
+                <div class="leader-name">田翼</div>
+                <div class="leader-title">副秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-m4-1" data-role="dept" data-name="廣東辦事處" data-title="轄下辦事處" data-supervisor="田翼（副秘書長）">廣東辦事處</div>
+              </div>
+            </div>
 
-function zoomIn(){ currentScale = Math.min(currentScale + 0.1, 1.6); applyZoom(); }
-function zoomOut(){ currentScale = Math.max(currentScale - 0.1, 0.6); applyZoom(); }
-function applyZoom(){
-  const box = document.getElementById('svgBox');
-  if(box) box.style.transform = 'scale(' + currentScale + ')';
-  if(box) box.style.transformOrigin = 'top center';
-}
+            <!-- m5. 林敏芝 -->
+            <div class="branch-group theme-cyan" data-branch="m5" data-color="#0284c7">
+              <div class="leader-card" id="leader-m5" data-role="leader" data-name="林敏芝" data-title="副理事長" data-supervisor="江旭純（秘書長）" data-units="社會服務辦公室、社會服務委員會">
+                <div class="leader-name">林敏芝</div>
+                <div class="leader-title">副理事長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-m5-1" data-role="dept" data-name="社會服務辦公室" data-title="轄下部門" data-supervisor="林敏芝（副理事長）">社會服務辦公室</div>
+                <div class="dept-card" id="dept-m5-2" data-role="dept" data-name="社會服務委員會" data-title="轄下委員會" data-supervisor="林敏芝（副理事長）">社會服務委員會</div>
+              </div>
+            </div>
 
-function renderDesktop(){
-  const box = document.getElementById('svgBox');
-  if(!box) return;
-  box.innerHTML = '';
-  box.style.transform = 'scale(1)';
-  currentScale = 1;
+            <!-- m6. 政策研究室 (Standalone) -->
+            <div class="branch-group theme-indigo" data-branch="m6" data-color="#6366f1">
+              <div class="standalone-card" id="leader-m6" data-role="standalone" data-name="政策研究室" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">政策研究室</div>
+            </div>
 
-  const W = 1280, H = 520;
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  svg.setAttribute('xmlns', svgNS);
+            <!-- m7. 資訊管理部 (Standalone) -->
+            <div class="branch-group theme-slate" data-branch="m7" data-color="#475569">
+              <div class="standalone-card" id="leader-m7" data-role="standalone" data-name="資訊管理部" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">資訊管理部</div>
+            </div>
 
-  const bg = document.createElementNS(svgNS,'rect');
-  bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill','#ffffff');
-  svg.appendChild(bg);
+            <!-- m8. 宣傳部 (Standalone) -->
+            <div class="branch-group theme-bluegray" data-branch="m8" data-color="#3b82f6">
+              <div class="standalone-card" id="leader-m8" data-role="standalone" data-name="宣傳部" data-title="直屬獨立單位" data-supervisor="江旭純（秘書長）">宣傳部</div>
+            </div>
+          </section>
 
-  const rootX = W/2, rootY = 46;
-  const lvl2Y = 175;
-  const lvl3Y = 340;
+          <!-- Bottom Row (7 items: b1..b7) -->
+          <section class="row-bottom" id="bottomRow">
+            <!-- b1. 鄧文基 -->
+            <div class="branch-group theme-rose" data-branch="b1" data-color="#e11d48">
+              <div class="leader-card" id="leader-b1" data-role="leader" data-name="鄧文基" data-title="北區辦事處主任" data-supervisor="江旭純（秘書長）" data-units="北區辦事處、北區工作委員會、北區社區組織">
+                <div class="leader-name">鄧文基</div>
+                <div class="leader-title">北區辦事處主任</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b1-1" data-role="dept" data-name="北區辦事處" data-title="轄下辦事處" data-supervisor="鄧文基（北區辦事處主任）">北區辦事處</div>
+                <div class="dept-card" id="dept-b1-2" data-role="dept" data-name="北區工作委員會" data-title="轄下委員會" data-supervisor="鄧文基（北區辦事處主任）">北區工作委員會</div>
+                <div class="dept-card" id="dept-b1-3" data-role="dept" data-name="北區社區組織" data-title="轄下單位" data-supervisor="鄧文基（北區辦事處主任）">北區社區組織</div>
+              </div>
+            </div>
 
-  const lvl2 = orgData.children;
-  const gap2 = W / (lvl2.length + 1);
+            <!-- b2. 劉秀珍 -->
+            <div class="branch-group theme-orange" data-branch="b2" data-color="#d97706">
+              <div class="leader-card" id="leader-b2" data-role="leader" data-name="劉秀珍" data-title="中區辦事處主任" data-supervisor="江旭純（秘書長）" data-units="中區辦事處">
+                <div class="leader-name">劉秀珍</div>
+                <div class="leader-title">中區辦事處主任</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b2-1" data-role="dept" data-name="中區辦事處" data-title="轄下辦事處" data-supervisor="劉秀珍（中區辦事處主任）">中區辦事處</div>
+              </div>
+            </div>
 
-  lvl2.forEach((n,i)=>{
-    const x = gap2 * (i+1);
-    drawLine(svg, rootX, rootY+29, rootX, lvl2Y-54);
-    drawLine(svg, rootX, lvl2Y-36, x, lvl2Y-36);
-    drawLine(svg, x, lvl2Y-36, x, lvl2Y-26);
-  });
+            <!-- b3. 曾家樺 -->
+            <div class="branch-group theme-emerald" data-branch="b3" data-color="#059669">
+              <div class="leader-card" id="leader-b3" data-role="leader" data-name="曾家樺" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="南區辦事處、南區工作委員會、南區社區組織">
+                <div class="leader-name">曾家樺</div>
+                <div class="leader-title">助理秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b3-1" data-role="dept" data-name="南區辦事處" data-title="轄下辦事處" data-supervisor="曾家樺（助理秘書長）">南區辦事處</div>
+                <div class="dept-card" id="dept-b3-2" data-role="dept" data-name="南區工作委員會" data-title="轄下委員會" data-supervisor="曾家樺（南區辦事處主任）">南區工作委員會</div>
+                <div class="dept-card" id="dept-b3-3" data-role="dept" data-name="南區社區組織" data-title="轄下單位" data-supervisor="曾家樺（南區辦事處主任）">南區社區組織</div>
+              </div>
+            </div>
 
-  drawNode(svg, rootX, rootY, orgData.name, orgData.role, true, null);
+            <!-- b4. 陳銘祺 -->
+            <div class="branch-group theme-purple" data-branch="b4" data-color="#7c3aed">
+              <div class="leader-card" id="leader-b4" data-role="leader" data-name="陳銘祺" data-title="離島辦事處主任" data-supervisor="江旭純（秘書長）" data-units="離島辦事處、離島工作委員會、離島社區組織">
+                <div class="leader-name">陳銘祺</div>
+                <div class="leader-title">離島辦事處主任</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b4-1" data-role="dept" data-name="離島辦事處" data-title="轄下辦事處" data-supervisor="陳銘祺（離島辦事處主任）">離島辦事處</div>
+                <div class="dept-card" id="dept-b4-2" data-role="dept" data-name="離島工作委員會" data-title="轄下委員會" data-supervisor="陳銘祺（離島辦事處主任）">離島工作委員會</div>
+                <div class="dept-card" id="dept-b4-3" data-role="dept" data-name="離島社區組織" data-title="轄下單位" data-supervisor="陳銘祺（離島辦事處主任）">離島社區組織</div>
+              </div>
+            </div>
 
-  lvl2.forEach((n,i)=>{
-    const x = gap2 * (i+1);
-    drawNode(svg, x, lvl2Y, n.name, n.role, false, null);
+            <!-- b5. 張淑玲 -->
+            <div class="branch-group theme-cyan" data-branch="b5" data-color="#0284c7">
+              <div class="leader-card" id="leader-b5" data-role="leader" data-name="張淑玲" data-title="副理事長" data-supervisor="江旭純（秘書長）" data-units="群力智庫中心">
+                <div class="leader-name">張淑玲</div>
+                <div class="leader-title">副理事長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b5-1" data-role="dept" data-name="群力智庫中心" data-title="轄下單位" data-supervisor="張淑玲（副理事長）">群力智庫中心</div>
+              </div>
+            </div>
 
-    const kids = n.children || [];
-    if(kids.length){
-      const spanW = Math.min(gap2 * 0.95, 280);
-      const startX = x - spanW/2;
-      const stepX = kids.length > 1 ? spanW/(kids.length-1) : 0;
-      drawLine(svg, x, lvl2Y+26, x, lvl3Y-36);
-      kids.forEach((k,j)=>{
-        const kx = kids.length > 1 ? startX + stepX*j : x;
-        drawLine(svg, x, lvl3Y-36, kx, lvl3Y-36);
-        drawLine(svg, kx, lvl3Y-36, kx, lvl3Y-26);
-        drawNode(svg, kx, lvl3Y, k.name, k.role, false, k.detailKey);
-      });
-    }
-  });
+            <!-- b6. 張婉思 -->
+            <div class="branch-group theme-dark-teal" data-branch="b6" data-color="#0d9488">
+              <div class="leader-card" id="leader-b6" data-role="leader" data-name="張婉思" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="青年事務委員會、公民教育委員會、職工福利部、社青—街青—義總">
+                <div class="leader-name">張婉思</div>
+                <div class="leader-title">助理秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b6-1" data-role="dept" data-name="青年事務委員會" data-title="轄下委員會" data-supervisor="張婉思（助理秘書長）">青年事務委員會</div>
+                <div class="dept-card" id="dept-b6-2" data-role="dept" data-name="公民教育委員會" data-title="轄下委員會" data-supervisor="張婉思（助理秘書長）">公民教育委員會</div>
+                <div class="dept-card" id="dept-b6-3" data-role="dept" data-name="職工福利部" data-title="轄下部門" data-supervisor="張婉思（助理秘書長）">職工福利部</div>
+                <div class="dept-card" id="dept-b6-4" data-role="dept" data-name="社青—街青—義總" data-title="轄下單位" data-supervisor="張婉思（助理秘書長）">社青—街青—義總</div>
+              </div>
+            </div>
 
-  box.appendChild(svg);
-}
+            <!-- b7. 傅宇安 -->
+            <div class="branch-group theme-crimson" data-branch="b7" data-color="#9f1239">
+              <div class="leader-card" id="leader-b7" data-role="leader" data-name="傅宇安" data-title="助理秘書長" data-supervisor="江旭純（秘書長）" data-units="議員辦事處">
+                <div class="leader-name">傅宇安</div>
+                <div class="leader-title">助理秘書長</div>
+              </div>
+              <div class="dept-list">
+                <div class="dept-card" id="dept-b7-1" data-role="dept" data-name="議員辦事處" data-title="轄下辦事處" data-supervisor="傅宇安（助理秘書長）">議員辦事處</div>
+              </div>
+            </div>
+          </section>
 
-function drawLine(svg, x1,y1,x2,y2){
-  const ns='http://www.w3.org/2000/svg';
-  const p=document.createElementNS(ns,'path');
-  p.setAttribute('d','M'+x1+' '+y1+' L'+x2+' '+y2);
-  p.setAttribute('stroke','#cbd5e1');
-  p.setAttribute('stroke-width','1.5');
-  p.setAttribute('fill','none');
-  svg.appendChild(p);
-}
+        </div>
+      </div>
+    </main>
 
-function drawNode(svg, cx, cy, name, role, isRoot, detailKey){
-  const ns='http://www.w3.org/2000/svg';
-  const w = isRoot ? 190 : 172;
-  const h = isRoot ? 58 : 52;
-  const x = cx - w/2, y = cy - h/2;
+    <!-- Zoom / Fit / Print Controls -->
+    <div class="zoom-controls" aria-label="縮放與列印控制">
+      <button type="button" class="zoom-btn" id="btnZoomOut" title="縮小">縮小</button>
+      <span class="zoom-readout" id="zoomReadout">100%</span>
+      <button type="button" class="zoom-btn" id="btnZoomIn" title="放大">放大</button>
+      <span class="w-px h-4 bg-slate-300 mx-0.5"></span>
+      <button type="button" class="zoom-btn" id="btnZoomReset" title="重設大小">重設大小</button>
+      <button type="button" class="zoom-btn primary ml-1" id="btnPrint" title="列印或匯出橫向 A4 PDF">列印 / 匯出 PDF</button>
+    </div>
+  </div>
 
-  const g = document.createElementNS(ns,'g');
-  g.setAttribute('class','node-card');
-  if(detailKey){
-    g.style.cursor='pointer';
-    g.addEventListener('click', ()=>openModal(detailKey));
-  }
+  <!-- ==================== SHARED DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-panel">
+      <div id="modalHeader" class="px-5 sm:px-6 py-4 text-white flex items-center justify-between sticky top-0 z-10 rounded-t-[18px]" style="background:#1d4ed8;">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="modalBackBtn" class="hidden shrink-0 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-base leading-none transition" title="返回上一層單位" aria-label="返回上一層單位">
+            &#8592;
+          </button>
+          <div class="min-w-0">
+            <div id="modalTitleBadge" class="text-xs font-medium tracking-widest opacity-90 mb-0.5">職稱</div>
+            <h2 id="modalName" class="text-lg sm:text-xl font-bold tracking-wider truncate">姓名或單位</h2>
+          </div>
+        </div>
+        <button type="button" id="modalCloseBtn" class="shrink-0 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-lg leading-none transition" aria-label="關閉">
+          &times;
+        </button>
+      </div>
 
-  const rect = document.createElementNS(ns,'rect');
-  rect.setAttribute('x',x); rect.setAttribute('y',y);
-  rect.setAttribute('width',w); rect.setAttribute('height',h);
-  rect.setAttribute('rx','9');
-  rect.setAttribute('fill', isRoot ? '#eff6ff' : '#ffffff');
-  rect.setAttribute('stroke', isRoot ? '#93c5fd' : '#e2e8f0');
-  rect.setAttribute('stroke-width','1.2');
-  g.appendChild(rect);
+      <div class="p-5 sm:p-6 text-sm text-slate-700 space-y-4">
+        <!-- Leader view (1st & 2nd level) -->
+        <div id="leaderDetailsSection" class="space-y-3.5">
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 font-semibold text-slate-500 w-20">直屬主管</span>
+            <span id="modalSupervisor" class="font-medium text-slate-900">江旭純（秘書長）</span>
+          </div>
+          <div class="flex items-start gap-3" id="modalUnitsRow">
+            <span class="shrink-0 font-semibold text-slate-500 w-20">轄下部門</span>
+            <span id="modalUnits" class="text-slate-800 leading-relaxed">無</span>
+          </div>
+          <div class="flex items-start gap-3 pt-2 border-t border-slate-100">
+            <span class="shrink-0 font-semibold text-slate-500 w-20">所屬層級</span>
+            <span id="modalTier" class="text-slate-600">秘書處核心管理層</span>
+          </div>
+        </div>
 
-  const t1 = document.createElementNS(ns,'text');
-  t1.setAttribute('x',cx); t1.setAttribute('y', cy - (role?4:-2));
-  t1.setAttribute('text-anchor','middle');
-  t1.setAttribute('font-size', isRoot?'14':'13');
-  t1.setAttribute('font-weight','600');
-  t1.setAttribute('fill','#1e293b');
-  t1.textContent = name;
-  g.appendChild(t1);
+        <!-- Department / Standalone Unit / Tier 4 Unit view -->
+        <div id="deptDetailsSection" class="hidden space-y-3">
+          <div id="deptDetailsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="fieldDirector" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div id="labelDirector" class="text-xs font-semibold text-slate-500 mb-0.5">主任</div>
+              <div id="modalDirector" class="font-medium text-slate-900"></div>
+            </div>
+            <div id="fieldDirectorPhone" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div class="text-xs font-semibold text-slate-500 mb-0.5">辦公電話</div>
+              <div id="modalDirectorPhone" class="font-medium text-slate-900 flex flex-wrap gap-x-1.5 gap-y-1"></div>
+            </div>
+            <div id="fieldDeputy" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div id="labelDeputy" class="text-xs font-semibold text-slate-500 mb-0.5">副主任</div>
+              <div id="modalDeputy" class="font-medium text-slate-900"></div>
+            </div>
+            <div id="fieldDeputyPhone" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div class="text-xs font-semibold text-slate-500 mb-0.5">辦公電話</div>
+              <div id="modalDeputyPhone" class="font-medium text-slate-900 flex flex-wrap gap-x-1.5 gap-y-1"></div>
+            </div>
+            <div id="fieldAssistant" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div id="labelAssistant" class="text-xs font-semibold text-slate-500 mb-0.5">助理主任</div>
+              <div id="modalAssistant" class="font-medium text-slate-900"></div>
+            </div>
+            <div id="fieldAssistantPhone" class="bg-slate-50 rounded-xl p-3 border border-slate-100 hidden">
+              <div class="text-xs font-semibold text-slate-500 mb-0.5">辦公電話</div>
+              <div id="modalAssistantPhone" class="font-medium text-slate-900 flex flex-wrap gap-x-1.5 gap-y-1"></div>
+            </div>
+          </div>
 
-  if(role){
-    const t2 = document.createElementNS(ns,'text');
-    t2.setAttribute('x',cx); t2.setAttribute('y', cy + 13);
-    t2.setAttribute('text-anchor','middle');
-    t2.setAttribute('font-size','10');
-    t2.setAttribute('fill','#94a3b8');
-    t2.textContent = role;
-    g.appendChild(t2);
-  }
+          <div id="fieldLocation" class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 hidden">
+            <div class="text-xs font-semibold text-slate-500 mb-1.5">辦公地點</div>
+            <div id="modalLocation" class="space-y-1 text-sm font-medium text-slate-900">
+              <div id="locationDistrictRow" class="hidden flex items-start gap-2">
+                <span class="shrink-0 text-xs font-semibold text-slate-500 mt-0.5 w-10">街區</span>
+                <span id="modalLocationDistrict" class="flex-1 leading-snug"></span>
+              </div>
+              <div id="locationNumberRow" class="hidden flex items-start gap-2">
+                <span class="shrink-0 text-xs font-semibold text-slate-500 mt-0.5 w-10">門牌</span>
+                <span id="modalLocationNumber" class="flex-1 leading-snug"></span>
+              </div>
+              <div id="locationUnitRow" class="hidden flex items-start gap-2">
+                <span class="shrink-0 text-xs font-semibold text-slate-500 mt-0.5 w-10">單位</span>
+                <span id="modalLocationUnit" class="flex-1 leading-snug"></span>
+              </div>
+            </div>
+          </div>
 
-  svg.appendChild(g);
-}
+          <!-- Tier 4 Collapsible Sub-units Section -->
+          <div id="tier4Section" class="hidden pt-2 border-t border-slate-200">
+            <button type="button" id="tier4ToggleBtn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs tracking-wide transition">
+              <span id="tier4ToggleLabel">轄下第 4 層單位（預設摺疊）</span>
+              <svg id="tier4ToggleIcon" class="w-4 h-4 text-slate-500 tier4-toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="tier4ListContainer" class="hidden mt-2.5 space-y-2"></div>
+          </div>
 
-/* ============================================================
-   手機版樹狀繪製
-   ============================================================ */
-function renderMobile(){
-  const tree = document.getElementById('mobileTree');
-  if(!tree) return;
-  tree.innerHTML = '';
-  const rootNode = buildTreeNode(orgData, 0, true);
-  tree.appendChild(rootNode);
-}
+          <div id="deptEmptyNotice" class="hidden rounded-xl bg-slate-50 border border-dashed border-slate-200 py-6 px-4 text-center text-sm text-slate-500">
+            暫無聯絡資訊
+          </div>
+        </div>
+      </div>
 
-function buildTreeNode(node, level, isOpen){
-  const wrap = document.createElement('div');
-  wrap.className = 'tnode' + (isOpen ? ' open' : '');
+      <div class="px-5 sm:px-6 py-3 bg-slate-50 flex justify-between items-center sticky bottom-0 z-10 border-t border-slate-100 rounded-b-[18px]">
+        <button type="button" id="modalFooterBackBtn" class="hidden px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
+          &#8592; 返回上層
+        </button>
+        <div class="ml-auto">
+          <button type="button" id="modalConfirmBtn" class="px-5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold transition">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  const inner = document.createElement('div');
-  inner.className = 'tnode-inner';
+  <script>
+    (function () {
+      /**
+       * 完整部門、直屬單位及第 4 層單位資料 (與 UGAMM_Bureaucracy_v2.html 100% 一致)
+       */
+      const deptDetailsMap = {
+        "財務部": {
+          directorLabel: "主任", director: "魯倩儀 Lou Sin I", directorPhone: "407",
+          deputyLabel: "", deputy: "劉曉彤 Lao Hio Tong", deputyPhone: "408",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓401室" },
+          subUnits: []
+        },
+        "財務委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "人力資源部": {
+          directorLabel: "", director: "吳海欣 Ng Hoi Ian", directorPhone: "496",
+          deputyLabel: "", deputy: "林淑貞 Lam Sok Cheng", deputyPhone: "453",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓405室" },
+          subUnits: []
+        },
+        "行政辦公室": {
+          directorLabel: "", director: "程順明 Cheng Son Meng", directorPhone: "484",
+          deputyLabel: "組長", deputy: "劉俏瓊 Lao Chio Keng", deputyPhone: "421",
+          assistantLabel: "組長", assistant: "謝燕娜 Xie Yanna", assistantPhone: "416",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓401室" },
+          subUnits: []
+        },
+        "中區工作委員會": {
+          directorLabel: "", director: "程順明 Cheng Son Meng", directorPhone: "484",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "中區社區組織": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "大廈工作委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "廣東辦事處": {
+          directorLabel: "", director: "田翼 Tian Yi", directorPhone: "0756-8826825",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "廣東省 橫琴粵澳深度合作區", number: "濠江路 968號", unit: "華發悅天地商業 三層316" },
+          subUnits: []
+        },
+        "社會服務辦公室": {
+          directorLabel: "總監", director: "林敏芝 Lam Man Chi", directorPhone: "442",
+          deputyLabel: "副總監", deputy: "蔡雲漢 Choi Wan Hon", deputyPhone: "446",
+          assistantLabel: "副總監", assistant: "張婉思 Cheong Un Si", assistantPhone: "445",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓404室" },
+          subUnits: [
+            {
+              name: "望廈社區中心",
+              directorLabel: "", director: "許騰峰 Xu Tengfeng", directorPhone: "28347287、28481765",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "高靜儀 Kou Cheng I", assistantPhone: "28347287、28481765",
+              location: { district: "澳門 望廈區", number: "慕拉士大馬路 178-182號", unit: "望廈社屋(望善樓) 3樓C3" }
+            },
+            {
+              name: "祐漢社區中心",
+              directorLabel: "", director: "洪偉東 Hong Wai Tong", directorPhone: "28483261、28483262、28483254",
+              deputyLabel: "", deputy: "梁偉文 Leong Wai Man", deputyPhone: "28483261、28483262、28483254",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 祐漢區", number: "市場街", unit: "祐漢新街市綜合體 3樓" }
+            },
+            {
+              name: "青洲社區中心",
+              directorLabel: "", director: "鄭海輝 Cheang Hoi Fai", directorPhone: "28225914、28225730、28232994",
+              deputyLabel: "", deputy: "譚志恆 Tam Chi Hang", deputyPhone: "28225914、28225730、28232994",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 青洲區", number: "和樂大馬路 281號", unit: "美居廣場(第二期) 四樓" }
+            },
+            {
+              name: "氹仔社區中心",
+              directorLabel: "", director: "蔡文君 Choi Man Kuan", directorPhone: "28841468、28841469",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 氹仔區", number: "布拉干薩街", unit: "濠景花園(第32座) B舖地下及閣樓" }
+            },
+            {
+              name: "黑沙環社區服務中心",
+              directorLabel: "", director: "譚文健 Tam Man Kin", directorPhone: "28765233、28760429",
+              deputyLabel: "", deputy: "伍玉環 Ng Iok Wan", deputyPhone: "28765233、28760429",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 黑沙環區", number: "黑沙環新街 162號", unit: "建華大廈(第十五座) AR/C（內園）" }
+            },
+            {
+              name: "新口岸社區中心",
+              directorLabel: "", director: "陳新華 Chan San Wa", directorPhone: "28750844",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 新口岸區", number: "飛南第街 11號", unit: "獲多利大廈二樓AK" }
+            },
+            {
+              name: "社區心理輔導隊",
+              directorLabel: "", director: "李海豐 Lei Hoi Fong", directorPhone: "28227556",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 3樓" }
+            },
+            {
+              name: "家庭服務中心",
+              directorLabel: "", director: "黃美慧 Wong Mei Wai", directorPhone: "28365741、28365743",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 新橋區", number: "嘉野度將軍街 15號", unit: "宏港大廈 1樓C座" }
+            },
+            {
+              name: "樂駿中心",
+              directorLabel: "", director: "黃志恆 Wong Chi Hang", directorPhone: "28227556、28227505",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街總社區服務大樓 三樓" }
+            },
+            {
+              name: "石排灣家庭及社區綜合服務中心",
+              directorLabel: "", director: "沈漢傑 Sam Flavio", directorPhone: "28502040",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 石排灣區", number: "業興二街", unit: "業興大廈(第8座) 地下" }
+            },
+            {
+              name: "街坊總會頤康中心",
+              directorLabel: "", director: "張儉梅 Cheong Kim Mui", directorPhone: "28522979",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 荷蘭園區", number: "荷蘭園正街 28號", unit: "2樓A座" }
+            },
+            {
+              name: "海傍區老人中心",
+              directorLabel: "", director: "劉雅愛 Lao Nga Oi", directorPhone: "28920041、28920042",
+              deputyLabel: "隊長", deputy: "黎媚珠 Lai Mei Chu", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 下環區", number: "缸瓦巷 4號", unit: "" }
+            },
+            {
+              name: "綠楊長者日間護理中心",
+              directorLabel: "", director: "許彩嫻 Hoi Choi Han", directorPhone: "28750844",
+              deputyLabel: "", deputy: "傅蓓蕊 Fu Pui Ioi", deputyPhone: "",
+              assistantLabel: "", assistant: "陳倩影 Chan Sin Ieng", assistantPhone: "",
+              location: { district: "澳門 筷子基區", number: "飛喇士街(筷子基南街)", unit: "綠楊花園(第一座及第二座)地下" }
+            },
+            {
+              name: "長者關懷服務網絡",
+              directorLabel: "", director: "梁巧梅 Leong Hao Mui", directorPhone: "28222725、28355477",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "劉美兒 Lao Mei I", assistantPhone: "",
+              location: { district: "澳門 青洲區", number: "蓮花廣場 25號", unit: "青洲坊大廈 (第四座) 1樓C室" }
+            },
+            {
+              name: "頤駿中心",
+              directorLabel: "", director: "鄭佩虹 Cheang Pui Hong", directorPhone: "28227667",
+              deputyLabel: "", deputy: "林雪金 Lam Sut Kam", deputyPhone: "28227677",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 1、2樓" }
+            },
+            {
+              name: "平安通呼援服務中心",
+              directorLabel: "經理", director: "潘嘉倫 Pun Ka Lon", directorPhone: "28992222",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 青洲區", number: "蓮花廣場 25號", unit: "青洲坊大廈(第四座) 1樓C室" }
+            },
+            {
+              name: "青頤長者綜合服務中心",
+              directorLabel: "", director: "梁玉萍 Leong Iok Peng", directorPhone: "28271013",
+              deputyLabel: "", deputy: "馮淑婷 Fong Sok Teng", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 青洲區", number: "青洲新馬路", unit: "青洲社屋(青松樓) 4及5樓" }
+            },
+            {
+              name: "筷子基耆康中心",
+              directorLabel: "", director: "蔡鈺華 Choi Iok Wa", directorPhone: "28261491",
+              deputyLabel: "", deputy: "", deputyPhone: "",
+              assistantLabel: "", assistant: "", assistantPhone: "",
+              location: { district: "澳門 筷子基區", number: "飛喇士街 (筷子基南街)", unit: "筷子基社屋快達樓(第二座)2樓B" }
+            }
+          ]
+        },
+        "社會服務委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "政策研究室": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "朱穎中 Chu Weng Chong", deputyPhone: "433",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓403室" },
+          subUnits: []
+        },
+        "資訊管理部": {
+          directorLabel: "", director: "任國華 Ren Guohua", directorPhone: "439",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓404室" },
+          subUnits: []
+        },
+        "宣傳部": {
+          directorLabel: "", director: "懷珍瑜 Wai Chan U", directorPhone: "437",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646號", unit: "街坊總會社區服務大樓 4樓403室" },
+          subUnits: []
+        },
+        "北區辦事處": {
+          directorLabel: "", director: "鄧文基 Tang Man Kei", directorPhone: "28415611、28435586",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "陳廣銘 Chan Kuong Meng", assistantPhone: "28415611、28435586",
+          location: { district: "澳門 祐漢區", number: "馬場東大馬路 265號", unit: "唯德花園(第三座) 地下AP" },
+          subUnits: []
+        },
+        "北區工作委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "北區社區組織": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "中區辦事處": {
+          directorLabel: "", director: "劉秀珍 Lao Sao Chan", directorPhone: "28528137",
+          deputyLabel: "", deputy: "徐惠玲 Choi Wai Leng", deputyPhone: "28528137",
+          assistantLabel: "副主任", assistant: "曾祥新 Zeng Xiangxin", assistantPhone: "28528137",
+          location: { district: "澳門 高士德區", number: "高士德大馬路 47號", unit: "豐盛大廈 2樓" },
+          subUnits: []
+        },
+        "南區辦事處": {
+          directorLabel: "", director: "曾家樺 Chang Ka Wa", directorPhone: "28880045、28334886",
+          deputyLabel: "", deputy: "羅穎森 Lo Weng Sam", deputyPhone: "28880045、2833488",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 爐石塘區", number: "庇山耶街 (爐石塘) 18號", unit: "富榮樓 地下" },
+          subUnits: []
+        },
+        "南區工作委員會": {
+          directorLabel: "", director: "曾家樺 Chang Ka Wa", directorPhone: "28880045、28334886",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "南區社區組織": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "離島辦事處": {
+          directorLabel: "", director: "陳銘祺 Chan Meng Kei", directorPhone: "28839847、28839848",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 氹仔區", number: "廣東大馬路", unit: "南新花園(第五座) 地下E座" },
+          subUnits: []
+        },
+        "離島工作委員會": {
+          directorLabel: "", director: "陳銘祺 Chan Meng Kei", directorPhone: "28839847、28839848",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "離島社區組織": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "群力智庫中心": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "副秘書長", deputy: "張淑玲 Cheong Sok Leng", deputyPhone: "28526056、28526057",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 高士德區", number: "高士德大馬路 47號", unit: "豐盛大廈 3樓AB座" },
+          subUnits: []
+        },
+        "青年事務委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "公民教育委員會": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "職工福利部": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "社青—街青—義總": {
+          directorLabel: "", director: "", directorPhone: "",
+          deputyLabel: "", deputy: "", deputyPhone: "",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "", number: "", unit: "" },
+          subUnits: []
+        },
+        "議員辦事處": {
+          directorLabel: "", director: "傅宇安 Fu U On", directorPhone: "107",
+          deputyLabel: "", deputy: "梁寶瑩 Leong Pou Ieng", deputyPhone: "107",
+          assistantLabel: "", assistant: "", assistantPhone: "",
+          location: { district: "澳門 台山區", number: "白朗古將軍大馬路 646-652號", unit: "街坊總會社區服務大樓 地下G17室" },
+          subUnits: []
+        }
+      };
 
-  const main = document.createElement('div');
-  main.className = 'tnode-main';
-  const nm = document.createElement('div');
-  nm.className = 'tnode-name';
-  nm.textContent = node.name;
-  main.appendChild(nm);
-  if(node.role){
-    const rl = document.createElement('div');
-    rl.className = 'tnode-role';
-    rl.textContent = node.role;
-    main.appendChild(rl);
-  }
-  inner.appendChild(main);
+      /**
+       * 樹狀結構資料 (對應 Mobile Tree View 的 15 個直屬分支/單位)
+       */
+      const orgBranches = [
+        { id: "m1", name: "魯倩儀", title: "副秘書長", color: "#d97706", role: "leader", units: ["財務部", "財務委員會"] },
+        { id: "m2", name: "吳海欣", title: "副秘書長", color: "#0d9488", role: "leader", units: ["人力資源部"] },
+        { id: "m3", name: "程順明", title: "副秘書長", color: "#059669", role: "leader", units: ["行政辦公室", "中區工作委員會", "中區社區組織", "大廈工作委員會"] },
+        { id: "m4", name: "田翼", title: "副秘書長", color: "#7c3aed", role: "leader", units: ["廣東辦事處"] },
+        { id: "m5", name: "林敏芝", title: "副理事長", color: "#0284c7", role: "leader", units: ["社會服務辦公室", "社會服務委員會"] },
+        { id: "m6", name: "政策研究室", title: "直屬獨立單位", color: "#6366f1", role: "standalone", units: [] },
+        { id: "m7", name: "資訊管理部", title: "直屬獨立單位", color: "#475569", role: "standalone", units: [] },
+        { id: "m8", name: "宣傳部", title: "直屬獨立單位", color: "#3b82f6", role: "standalone", units: [] },
+        { id: "b1", name: "鄧文基", title: "北區辦事處主任", color: "#e11d48", role: "leader", units: ["北區辦事處", "北區工作委員會", "北區社區組織"] },
+        { id: "b2", name: "劉秀珍", title: "中區辦事處主任", color: "#d97706", role: "leader", units: ["中區辦事處"] },
+        { id: "b3", name: "曾家樺", title: "助理秘書長", color: "#059669", role: "leader", units: ["南區辦事處", "南區工作委員會", "南區社區組織"] },
+        { id: "b4", name: "陳銘祺", title: "離島辦事處主任", color: "#7c3aed", role: "leader", units: ["離島辦事處", "離島工作委員會", "離島社區組織"] },
+        { id: "b5", name: "張淑玲", title: "副理事長", color: "#0284c7", role: "leader", units: ["群力智庫中心"] },
+        { id: "b6", name: "張婉思", title: "助理秘書長", color: "#0d9488", role: "leader", units: ["青年事務委員會", "公民教育委員會", "職工福利部", "社青—街青—義總"] },
+        { id: "b7", name: "傅宇安", title: "助理秘書長", color: "#9f1239", role: "leader", units: ["議員辦事處"] }
+      ];
 
-  const hasKids = node.children && node.children.length;
-  if(hasKids){
-    const badge = document.createElement('span');
-    badge.className = 'tnode-badge';
-    badge.textContent = node.children.length + ' 個';
-    inner.appendChild(badge);
-  }
-  const arrow = document.createElement('span');
-  arrow.className = 'tnode-arrow';
-  arrow.textContent = '›';
-  inner.appendChild(arrow);
+      // ==================== VIEW SWITCHING ====================
+      const treeViewContainer = document.getElementById('treeViewContainer');
+      const desktopChartContainer = document.getElementById('desktopChartContainer');
+      const viewToggleBtn = document.getElementById('viewToggleBtn');
+      const viewToggleText = document.getElementById('viewToggleText');
 
-  inner.addEventListener('click', function(){
-    if(hasKids){
-      wrap.classList.toggle('open');
-    }else if(node.detailKey){
-      openModal(node.detailKey);
-    }
-  });
+      let currentView = window.innerWidth < 1024 ? 'tree' : 'desktop';
 
-  wrap.appendChild(inner);
-
-  if(hasKids){
-    const childrenBox = document.createElement('div');
-    childrenBox.className = 'tchildren';
-    node.children.forEach(function(child){
-      if(child.children && child.children.length){
-        childrenBox.appendChild(buildTreeNode(child, level+1, false));
-      }else{
-        const leaf = document.createElement('div');
-        leaf.className = 'tleaf' + (child.detailKey ? ' clickable' : '');
-        const ln = document.createElement('span');
-        ln.className = 'tleaf-name';
-        ln.textContent = child.name;
-        leaf.appendChild(ln);
-        if(child.detailKey){
-          const more = document.createElement('span');
-          more.className = 'tleaf-more';
-          more.textContent = '詳情 ›';
-          leaf.appendChild(more);
-          leaf.addEventListener('click', function(e){
-            e.stopPropagation();
-            openModal(child.detailKey);
+      function setView(mode) {
+        currentView = mode;
+        if (mode === 'tree') {
+          treeViewContainer.classList.remove('hidden');
+          desktopChartContainer.classList.add('hidden');
+          viewToggleText.textContent = '切換電腦版';
+        } else {
+          treeViewContainer.classList.add('hidden');
+          desktopChartContainer.classList.remove('hidden');
+          viewToggleText.textContent = '切換樹狀列表';
+          requestAnimationFrame(() => {
+            drawConnectors();
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(drawConnectors);
+            }
           });
         }
-        childrenBox.appendChild(leaf);
       }
-    });
-    wrap.appendChild(childrenBox);
-  }
 
-  return wrap;
-}
-
-/* ============================================================
-   Modal
-   ============================================================ */
-function openModal(key){
-  const data = deptDetailsMap[key];
-  if(!data) return;
-  document.getElementById('modalTitle').textContent = data.title || '—';
-  const body = document.getElementById('modalBody');
-  body.innerHTML = '';
-
-  if(data.role){
-    const r = document.createElement('div');
-    r.className = 'modal-role';
-    r.textContent = data.role;
-    body.appendChild(r);
-  }
-
-  if(data.sections && data.sections.length){
-    data.sections.forEach(function(sec){
-      const st = document.createElement('div');
-      st.className = 'modal-sec-title';
-      st.textContent = sec.title;
-      body.appendChild(st);
-
-      const ul = document.createElement('ul');
-      ul.className = 'modal-list';
-      (sec.items||[]).forEach(function(it){
-        const li = document.createElement('li');
-        li.textContent = it;
-        ul.appendChild(li);
+      viewToggleBtn.addEventListener('click', () => {
+        setView(currentView === 'tree' ? 'desktop' : 'tree');
       });
-      body.appendChild(ul);
 
-      if(sec.note){
-        const nt = document.createElement('div');
-        nt.style.cssText = 'font-size:11px;color:#94a3b8;margin-top:6px;';
-        nt.textContent = '＊' + sec.note;
-        body.appendChild(nt);
+      // ==================== TREE LIST RENDERING & SEARCH ====================
+      const treeRoot = document.getElementById('treeRoot');
+      const treeSearchInput = document.getElementById('treeSearchInput');
+      const treeSearchClear = document.getElementById('treeSearchClear');
+      const searchStatusText = document.getElementById('searchStatusText');
+
+      function normalizeValue(val) {
+        if (val === null || val === undefined) return '';
+        return String(val).trim();
       }
-    });
-  }else{
-    const empty = document.createElement('div');
-    empty.className = 'modal-empty';
-    empty.textContent = '暫無詳細資料';
-    body.appendChild(empty);
-  }
 
-  document.getElementById('modalMask').classList.add('show');
-}
+      function unitMatchesQuery(unitName, q) {
+        if (!q) return true;
+        if (unitName.toLowerCase().includes(q)) return true;
+        const info = deptDetailsMap[unitName];
+        if (!info) return false;
+        const fields = [info.director, info.deputy, info.assistant, info.directorPhone, info.deputyPhone, info.assistantPhone];
+        if (fields.some(f => normalizeValue(f).toLowerCase().includes(q))) return true;
+        if (Array.isArray(info.subUnits)) {
+          return info.subUnits.some(sub =>
+            normalizeValue(sub.name).toLowerCase().includes(q) ||
+            normalizeValue(sub.director).toLowerCase().includes(q) ||
+            normalizeValue(sub.deputy).toLowerCase().includes(q) ||
+            normalizeValue(sub.assistant).toLowerCase().includes(q)
+          );
+        }
+        return false;
+      }
 
-function closeModal(){
-  document.getElementById('modalMask').classList.remove('show');
-}
+      function renderTree(query = '') {
+        const q = query.trim().toLowerCase();
+        const isSearching = q.length > 0;
+        treeRoot.innerHTML = '';
 
-document.getElementById('modalMask').addEventListener('click', function(e){
-  if(e.target === this) closeModal();
-});
+        // Filter branches based on query
+        const filteredBranches = orgBranches.map(branch => {
+          const branchMatches = !isSearching ||
+            branch.name.toLowerCase().includes(q) ||
+            branch.title.toLowerCase().includes(q);
 
-/* ============================================================
-   初始化
-   ============================================================ */
-initMode();
-renderMobile();
+          if (branch.role === 'standalone') {
+            const matchesUnit = unitMatchesQuery(branch.name, q);
+            if (!isSearching || branchMatches || matchesUnit) {
+              return { ...branch, matchedUnits: [], matched: true };
+            }
+            return null;
+          }
 
-window.addEventListener('resize', function(){
-  let saved = null;
-  try{ saved = localStorage.getItem(MODE_KEY); }catch(e){}
-  if(!saved){
-    applyMode('mobile');   /* 預設手機版 */
-  }
-});
-</script>
+          const matchedUnits = branch.units.filter(u => unitMatchesQuery(u, q));
+          if (!isSearching || branchMatches || matchedUnits.length > 0) {
+            return {
+              ...branch,
+              matchedUnits: isSearching && !branchMatches ? matchedUnits : branch.units,
+              matched: true
+            };
+          }
+          return null;
+        }).filter(Boolean);
+
+        // Update search status text
+        if (isSearching) {
+          treeSearchClear.classList.remove('hidden');
+          searchStatusText.classList.remove('hidden');
+          searchStatusText.textContent = filteredBranches.length > 0
+            ? `找到 ${filteredBranches.length} 個相關分支 / 單位`
+            : '找不到符合條件的項目，請嘗試其他關鍵字';
+        } else {
+          treeSearchClear.classList.add('hidden');
+          searchStatusText.classList.add('hidden');
+        }
+
+        // Root Card: 江旭純 (秘書長)
+        const rootWrapper = document.createElement('div');
+        const rootCard = document.createElement('button');
+        rootCard.type = 'button';
+        rootCard.className = 'w-full bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md px-4 py-3.5 flex items-center justify-between gap-3 text-left transition';
+        rootCard.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+              <span class="font-bold text-slate-900 text-[16px] tracking-wide">江旭純</span>
+              <span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">秘書長</span>
+            </div>
+            <div class="text-[12.5px] text-slate-500 mt-1 pl-4.5">統籌秘書處全體分支及直屬單位</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">${orgBranches.length} 個</span>
+            <svg class="w-4 h-4 text-slate-400 chevron-icon rotated" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        `;
+
+        const rootAccordion = document.createElement('div');
+        rootAccordion.className = 'accordion-content open';
+        const rootInner = document.createElement('div');
+        rootInner.className = 'accordion-inner';
+        const branchesList = document.createElement('div');
+        branchesList.className = 'tree-guide-line pl-7 pt-2.5 space-y-2.5';
+
+        const rootChevron = rootCard.querySelector('.chevron-icon');
+        rootCard.addEventListener('click', () => {
+          const isOpen = rootAccordion.classList.toggle('open');
+          rootChevron.classList.toggle('rotated', isOpen);
+        });
+
+        // Level 2 Cards (Leaders & Standalone Units)
+        filteredBranches.forEach(branch => {
+          const bContainer = document.createElement('div');
+
+          if (branch.role === 'standalone') {
+            // Standalone unit (no children) -> "詳情 ›"
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-full bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-300 active:bg-slate-50 px-4 py-3.5 flex items-center justify-between gap-3 text-left transition';
+            card.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${branch.color};"></span>
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 text-[15px] tracking-wide truncate">${branch.name}</div>
+                  <div class="text-[12px] text-slate-500 mt-0.5">${branch.title}</div>
+                </div>
+              </div>
+              <span class="shrink-0 text-[13px] font-semibold text-blue-600 flex items-center gap-0.5">
+                詳情 <span class="text-base leading-none">&#8250;</span>
+              </span>
+            `;
+            card.addEventListener('click', () => {
+              openModalFromData({
+                name: branch.name,
+                title: branch.title,
+                supervisor: '江旭純（秘書長）',
+                role: 'standalone',
+                color: branch.color
+              });
+            });
+            bContainer.appendChild(card);
+          } else {
+            // Leader card with expandable departments
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-full bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow active:bg-slate-50 px-4 py-3.5 flex items-center justify-between gap-3 text-left transition';
+            const autoOpen = isSearching;
+            card.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${branch.color};"></span>
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 text-[15px] tracking-wide truncate">${branch.name}</div>
+                  <div class="text-[12px] text-slate-500 mt-0.5">${branch.title}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">${branch.matchedUnits.length} 個</span>
+                <svg class="w-4 h-4 text-slate-400 chevron-icon ${autoOpen ? 'rotated' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            `;
+
+            const bAccordion = document.createElement('div');
+            bAccordion.className = `accordion-content ${autoOpen ? 'open' : ''}`;
+            const bInner = document.createElement('div');
+            bInner.className = 'accordion-inner';
+            const deptListEl = document.createElement('div');
+            deptListEl.className = 'tree-child-line pl-7 pt-2 space-y-2 pb-1';
+
+            const bChevron = card.querySelector('.chevron-icon');
+            card.addEventListener('click', () => {
+              const isOpen = bAccordion.classList.toggle('open');
+              bChevron.classList.toggle('rotated', isOpen);
+            });
+
+            // Level 3 Department Cards
+            branch.matchedUnits.forEach(unitName => {
+              const info = deptDetailsMap[unitName] || {};
+              const subCount = Array.isArray(info.subUnits) ? info.subUnits.length : 0;
+
+              const deptBtn = document.createElement('button');
+              deptBtn.type = 'button';
+              deptBtn.className = 'w-full bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 active:bg-slate-50 px-3.5 py-3 flex items-center justify-between gap-2 text-left transition';
+              deptBtn.innerHTML = `
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${branch.color}; opacity:0.75;"></span>
+                  <span class="font-medium text-slate-800 text-[14.5px] truncate">${unitName}</span>
+                  ${subCount > 0 ? `<span class="shrink-0 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200/70">${subCount} 個單位</span>` : ''}
+                </div>
+                <span class="shrink-0 text-[13px] font-semibold text-blue-600 flex items-center gap-0.5">
+                  詳情 <span class="text-base leading-none">&#8250;</span>
+                </span>
+              `;
+              deptBtn.addEventListener('click', () => {
+                openModalFromData({
+                  name: unitName,
+                  title: `轄下單位 · ${branch.name}`,
+                  supervisor: `${branch.name}（${branch.title}）`,
+                  role: 'dept',
+                  color: branch.color
+                });
+              });
+              deptListEl.appendChild(deptBtn);
+            });
+
+            bInner.appendChild(deptListEl);
+            bAccordion.appendChild(bInner);
+            bContainer.appendChild(card);
+            bContainer.appendChild(bAccordion);
+          }
+
+          branchesList.appendChild(bContainer);
+        });
+
+        rootInner.appendChild(branchesList);
+        rootAccordion.appendChild(rootInner);
+        rootWrapper.appendChild(rootCard);
+        rootWrapper.appendChild(rootAccordion);
+        treeRoot.appendChild(rootWrapper);
+      }
+
+      treeSearchInput.addEventListener('input', (e) => {
+        renderTree(e.target.value);
+      });
+      treeSearchClear.addEventListener('click', () => {
+        treeSearchInput.value = '';
+        renderTree('');
+        treeSearchInput.focus();
+      });
+
+      // ==================== SHARED DETAIL MODAL ====================
+      const modal = document.getElementById('detailModal');
+      const modalHeader = document.getElementById('modalHeader');
+      const modalTitleBadge = document.getElementById('modalTitleBadge');
+      const modalName = document.getElementById('modalName');
+      const modalBackBtn = document.getElementById('modalBackBtn');
+      const modalFooterBackBtn = document.getElementById('modalFooterBackBtn');
+
+      const leaderDetailsSection = document.getElementById('leaderDetailsSection');
+      const modalSupervisor = document.getElementById('modalSupervisor');
+      const modalUnitsRow = document.getElementById('modalUnitsRow');
+      const modalUnits = document.getElementById('modalUnits');
+      const modalTier = document.getElementById('modalTier');
+
+      const deptDetailsSection = document.getElementById('deptDetailsSection');
+      const deptDetailsGrid = document.getElementById('deptDetailsGrid');
+      const deptEmptyNotice = document.getElementById('deptEmptyNotice');
+
+      const tier4Section = document.getElementById('tier4Section');
+      const tier4ToggleBtn = document.getElementById('tier4ToggleBtn');
+      const tier4ToggleLabel = document.getElementById('tier4ToggleLabel');
+      const tier4ToggleIcon = document.getElementById('tier4ToggleIcon');
+      const tier4ListContainer = document.getElementById('tier4ListContainer');
+
+      let parentModalData = null;
+
+      tier4ToggleBtn.addEventListener('click', () => {
+        const isHidden = tier4ListContainer.classList.contains('hidden');
+        tier4ListContainer.classList.toggle('hidden', !isHidden);
+        tier4ToggleIcon.classList.toggle('open', isHidden);
+      });
+
+      const deptFieldConfig = [
+        { key: 'director', containerId: 'fieldDirector', valueId: 'modalDirector', labelKey: 'directorLabel', labelId: 'labelDirector', defaultLabel: '主任' },
+        { key: 'directorPhone', containerId: 'fieldDirectorPhone', valueId: 'modalDirectorPhone', isPhone: true },
+        { key: 'deputy', containerId: 'fieldDeputy', valueId: 'modalDeputy', labelKey: 'deputyLabel', labelId: 'labelDeputy', defaultLabel: '副主任' },
+        { key: 'deputyPhone', containerId: 'fieldDeputyPhone', valueId: 'modalDeputyPhone', isPhone: true },
+        { key: 'assistant', containerId: 'fieldAssistant', valueId: 'modalAssistant', labelKey: 'assistantLabel', labelId: 'labelAssistant', defaultLabel: '助理主任' },
+        { key: 'assistantPhone', containerId: 'fieldAssistantPhone', valueId: 'modalAssistantPhone', isPhone: true }
+      ];
+
+      function renderPhoneLinks(container, rawPhoneStr) {
+        container.innerHTML = '';
+        const parts = rawPhoneStr.split(/[、,\/]/).map(s => s.trim()).filter(Boolean);
+        parts.forEach((p, idx) => {
+          const digits = p.replace(/[^\d+]/g, '');
+          if (digits.length >= 7) {
+            const a = document.createElement('a');
+            a.href = `tel:${digits}`;
+            a.className = 'text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2';
+            a.textContent = p;
+            container.appendChild(a);
+          } else {
+            const span = document.createElement('span');
+            span.textContent = p;
+            container.appendChild(span);
+          }
+          if (idx < parts.length - 1) {
+            const sep = document.createElement('span');
+            sep.className = 'text-slate-400';
+            sep.textContent = '、';
+            container.appendChild(sep);
+          }
+        });
+      }
+
+      function renderUnitFields(info) {
+        let visibleCount = 0;
+        let gridVisibleCount = 0;
+
+        deptFieldConfig.forEach(field => {
+          const containerEl = document.getElementById(field.containerId);
+          const valueEl = document.getElementById(field.valueId);
+          if (field.labelId) {
+            const labelEl = document.getElementById(field.labelId);
+            if (labelEl) {
+              labelEl.textContent = normalizeValue(info[field.labelKey]) || field.defaultLabel;
+            }
+          }
+          const cleanVal = normalizeValue(info[field.key]);
+          if (cleanVal) {
+            if (field.isPhone) {
+              renderPhoneLinks(valueEl, cleanVal);
+            } else {
+              valueEl.textContent = cleanVal;
+            }
+            containerEl.classList.remove('hidden');
+            visibleCount++;
+            gridVisibleCount++;
+          } else {
+            valueEl.textContent = '';
+            containerEl.classList.add('hidden');
+          }
+        });
+
+        const loc = info.location || {};
+        const locRows = [
+          { val: normalizeValue(loc.district), rowId: 'locationDistrictRow', valId: 'modalLocationDistrict' },
+          { val: normalizeValue(loc.number), rowId: 'locationNumberRow', valId: 'modalLocationNumber' },
+          { val: normalizeValue(loc.unit), rowId: 'locationUnitRow', valId: 'modalLocationUnit' }
+        ];
+
+        let locVisibleCount = 0;
+        locRows.forEach(r => {
+          const rowEl = document.getElementById(r.rowId);
+          const valEl = document.getElementById(r.valId);
+          if (r.val) {
+            valEl.textContent = r.val;
+            rowEl.classList.remove('hidden');
+            locVisibleCount++;
+          } else {
+            valEl.textContent = '';
+            rowEl.classList.add('hidden');
+          }
+        });
+
+        const fieldLocationEl = document.getElementById('fieldLocation');
+        if (locVisibleCount > 0) {
+          fieldLocationEl.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          fieldLocationEl.classList.add('hidden');
+        }
+
+        deptDetailsGrid.classList.toggle('hidden', gridVisibleCount === 0);
+        return visibleCount;
+      }
+
+      function setBackButtonsVisible(visible) {
+        modalBackBtn.classList.toggle('hidden', !visible);
+        modalFooterBackBtn.classList.toggle('hidden', !visible);
+      }
+
+      function openTier4Modal(subInfo, parentData) {
+        parentModalData = parentData;
+
+        modalHeader.style.background = parentData.color;
+        modalTitleBadge.textContent = `${parentData.name} ／ 第 4 層單位`;
+        modalName.textContent = normalizeValue(subInfo.name) || '未命名單位';
+        setBackButtonsVisible(true);
+
+        leaderDetailsSection.classList.add('hidden');
+        deptDetailsSection.classList.remove('hidden');
+        tier4Section.classList.add('hidden');
+
+        const visibleCount = renderUnitFields(subInfo);
+        deptEmptyNotice.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      function openModalFromData(data) {
+        parentModalData = null;
+        setBackButtonsVisible(false);
+
+        const accentColor = data.color || '#1d4ed8';
+        modalHeader.style.background = accentColor;
+        modalTitleBadge.textContent = data.title || '所屬單位';
+        modalName.textContent = data.name;
+
+        if (data.role === 'leader') {
+          leaderDetailsSection.classList.remove('hidden');
+          deptDetailsSection.classList.add('hidden');
+          modalSupervisor.textContent = data.supervisor || '江旭純（秘書長）';
+          if (data.units) {
+            modalUnitsRow.style.display = 'flex';
+            modalUnits.textContent = data.units;
+          } else {
+            modalUnitsRow.style.display = 'none';
+          }
+          modalTier.textContent = data.isRoot ? '秘書處最高統籌層' : '秘書處主管層';
+        } else {
+          leaderDetailsSection.classList.add('hidden');
+          deptDetailsSection.classList.remove('hidden');
+
+          const info = deptDetailsMap[data.name] || {};
+          let visibleCount = renderUnitFields(info);
+
+          const subUnits = Array.isArray(info.subUnits) ? info.subUnits : [];
+          tier4ListContainer.innerHTML = '';
+          tier4ListContainer.classList.add('hidden');
+          tier4ToggleIcon.classList.remove('open');
+
+          if (subUnits.length > 0) {
+            tier4ToggleLabel.textContent = `轄下第 4 層單位（共 ${subUnits.length} 個，點擊展開）`;
+            subUnits.forEach(sub => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'w-full flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left transition group';
+
+              const leftWrap = document.createElement('div');
+              leftWrap.className = 'min-w-0';
+
+              const subName = document.createElement('div');
+              subName.className = 'font-semibold text-slate-800 truncate';
+              subName.textContent = normalizeValue(sub.name) || '未命名單位';
+              leftWrap.appendChild(subName);
+
+              const dirText = normalizeValue(sub.director);
+              if (dirText) {
+                const dirLabel = normalizeValue(sub.directorLabel) || '主任';
+                const subDir = document.createElement('div');
+                subDir.className = 'text-xs text-slate-500 mt-0.5 truncate';
+                subDir.textContent = `${dirLabel}：${dirText}`;
+                leftWrap.appendChild(subDir);
+              }
+
+              const arrow = document.createElement('span');
+              arrow.className = 'shrink-0 text-slate-400 group-hover:text-slate-600 text-base leading-none transition';
+              arrow.innerHTML = '&#8250;';
+
+              btn.appendChild(leftWrap);
+              btn.appendChild(arrow);
+              btn.addEventListener('click', () => openTier4Modal(sub, data));
+              tier4ListContainer.appendChild(btn);
+            });
+            tier4Section.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            tier4Section.classList.add('hidden');
+          }
+
+          deptEmptyNotice.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        parentModalData = null;
+      }
+
+      modalBackBtn.addEventListener('click', () => {
+        if (parentModalData) openModalFromData(parentModalData);
+      });
+      modalFooterBackBtn.addEventListener('click', () => {
+        if (parentModalData) openModalFromData(parentModalData);
+      });
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      // ==================== DESKTOP CHART SVG LOGIC ====================
+      const svg = document.getElementById('connector-svg');
+      const canvas = document.getElementById('orgCanvas');
+      const rootNode = document.getElementById('rootNode');
+      const scaleWrapper = document.getElementById('scaleWrapper');
+      const zoomReadout = document.getElementById('zoomReadout');
+      let currentScale = 1;
+
+      function markTier4Indicators() {
+        document.querySelectorAll('.dept-card, .standalone-card').forEach(card => {
+          const name = card.dataset.name || card.textContent.trim();
+          const info = deptDetailsMap[name];
+          if (info && Array.isArray(info.subUnits) && info.subUnits.length > 0) {
+            card.classList.add('has-tier4');
+            card.setAttribute('title', `點擊檢視資訊及 ${info.subUnits.length} 個第 4 層單位`);
+          }
+        });
+      }
+
+      function createEl(tag, attrs = {}) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function getLocalRect(el) {
+        const canvasRect = canvas.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        const s = canvasRect.width / canvas.offsetWidth || 1;
+        return {
+          left: (r.left - canvasRect.left) / s,
+          right: (r.right - canvasRect.left) / s,
+          top: (r.top - canvasRect.top) / s,
+          bottom: (r.bottom - canvasRect.top) / s,
+          cx: ((r.left + r.right) / 2 - canvasRect.left) / s,
+          cy: ((r.top + r.bottom) / 2 - canvasRect.top) / s,
+          width: r.width / s,
+          height: r.height / s
+        };
+      }
+
+      function addPath(d, color, branchKey, markerId) {
+        const p = createEl('path', {
+          d,
+          stroke: color,
+          class: 'connector-path',
+          'data-branch': branchKey
+        });
+        if (markerId) {
+          p.setAttribute('marker-end', `url(#${markerId})`);
+        }
+        svg.appendChild(p);
+      }
+
+      function ensureArrowMarker(defs, id, color) {
+        const marker = createEl('marker', {
+          id,
+          viewBox: '0 0 10 10',
+          refX: '5',
+          refY: '7',
+          markerWidth: '5.5',
+          markerHeight: '5.5',
+          orient: 'auto'
+        });
+        marker.appendChild(createEl('path', { d: 'M 1.5 2.5 L 5 7.5 L 8.5 2.5 z', fill: color }));
+        defs.appendChild(marker);
+      }
+
+      function drawConnectors() {
+        if (desktopChartContainer.classList.contains('hidden')) return;
+        svg.innerHTML = '';
+        const defs = createEl('defs');
+        svg.appendChild(defs);
+
+        const defaultColor = '#64748b';
+        ensureArrowMarker(defs, 'arrow-default', defaultColor);
+
+        const rootR = getLocalRect(rootNode);
+        const trunkX = rootR.cx;
+
+        const middleGroups = Array.from(document.querySelectorAll('#middleRow .branch-group'));
+        const bottomGroups = Array.from(document.querySelectorAll('#bottomRow .branch-group'));
+
+        const midBusY = rootR.bottom + 24;
+        const firstBottomLeader = getLocalRect(bottomGroups[0].querySelector('.leader-card'));
+        const botBusY = firstBottomLeader.top - 26;
+
+        addPath(`M ${trunkX} ${rootR.bottom} L ${trunkX} ${botBusY}`, defaultColor, 'root-spine');
+
+        const midCenters = middleGroups.map(g => getLocalRect(g.querySelector('.leader-card, .standalone-card')));
+        addPath(`M ${Math.min(...midCenters.map(c => c.cx))} ${midBusY} L ${Math.max(...midCenters.map(c => c.cx))} ${midBusY}`, defaultColor, 'root-spine');
+
+        middleGroups.forEach((g, idx) => {
+          const branch = g.dataset.branch;
+          const color = g.dataset.color || defaultColor;
+          const cardR = midCenters[idx];
+          const markerId = `arrow-${branch}`;
+          ensureArrowMarker(defs, markerId, color);
+          addPath(`M ${cardR.cx} ${midBusY} L ${cardR.cx} ${cardR.top - 2}`, defaultColor, branch, 'arrow-default');
+
+          const depts = Array.from(g.querySelectorAll('.dept-card'));
+          if (depts.length > 0) {
+            const deptRects = depts.map(getLocalRect);
+            const subBusY = cardR.bottom + 18;
+            addPath(`M ${cardR.cx} ${cardR.bottom} L ${cardR.cx} ${subBusY}`, color, branch);
+            if (deptRects.length > 1) {
+              addPath(`M ${Math.min(...deptRects.map(d => d.cx))} ${subBusY} L ${Math.max(...deptRects.map(d => d.cx))} ${subBusY}`, color, branch);
+            }
+            deptRects.forEach(dr => addPath(`M ${dr.cx} ${subBusY} L ${dr.cx} ${dr.top - 2}`, color, branch, markerId));
+          }
+        });
+
+        const botCenters = bottomGroups.map(g => getLocalRect(g.querySelector('.leader-card')));
+        addPath(`M ${Math.min(...botCenters.map(c => c.cx))} ${botBusY} L ${Math.max(...botCenters.map(c => c.cx))} ${botBusY}`, defaultColor, 'root-spine');
+
+        bottomGroups.forEach((g, idx) => {
+          const branch = g.dataset.branch;
+          const color = g.dataset.color || defaultColor;
+          const cardR = botCenters[idx];
+          const markerId = `arrow-${branch}`;
+          ensureArrowMarker(defs, markerId, color);
+          addPath(`M ${cardR.cx} ${botBusY} L ${cardR.cx} ${cardR.top - 2}`, defaultColor, branch, 'arrow-default');
+
+          const depts = Array.from(g.querySelectorAll('.dept-card'));
+          if (depts.length > 0) {
+            const deptRects = depts.map(getLocalRect);
+            const subBusY = cardR.bottom + 18;
+            addPath(`M ${cardR.cx} ${cardR.bottom} L ${cardR.cx} ${subBusY}`, color, branch);
+            if (deptRects.length > 1) {
+              addPath(`M ${Math.min(...deptRects.map(d => d.cx))} ${subBusY} L ${Math.max(...deptRects.map(d => d.cx))} ${subBusY}`, color, branch);
+            }
+            deptRects.forEach(dr => addPath(`M ${dr.cx} ${subBusY} L ${dr.cx} ${dr.top - 2}`, color, branch, markerId));
+          }
+        });
+      }
+
+      // Hover branch highlighting
+      const allGroups = document.querySelectorAll('.branch-group');
+      allGroups.forEach(group => {
+        const branch = group.dataset.branch;
+        group.addEventListener('mouseenter', () => {
+          allGroups.forEach(g => { if (g !== group) g.classList.add('dimmed'); });
+          svg.querySelectorAll('.connector-path').forEach(p => {
+            const pb = p.getAttribute('data-branch');
+            if (pb === branch || pb === 'root-spine') p.classList.add('highlighted');
+            else p.classList.add('dimmed');
+          });
+        });
+        group.addEventListener('mouseleave', () => {
+          allGroups.forEach(g => g.classList.remove('dimmed'));
+          svg.querySelectorAll('.connector-path').forEach(p => p.classList.remove('dimmed', 'highlighted'));
+        });
+      });
+
+      // Desktop node click events
+      document.querySelectorAll('.root-card, .leader-card, .dept-card, .standalone-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const group = card.closest('.branch-group');
+          openModalFromData({
+            name: card.dataset.name || card.textContent.trim(),
+            title: card.dataset.title || '所屬單位',
+            supervisor: card.dataset.supervisor || '江旭純（秘書長）',
+            units: card.dataset.units || '',
+            role: card.dataset.role || 'dept',
+            color: card.dataset.color || (group ? group.dataset.color : '#1d4ed8'),
+            isRoot: !!card.closest('#rootNode')
+          });
+        });
+      });
+
+      // Zoom controls
+      function applyScale(nextScale) {
+        currentScale = Math.min(1.4, Math.max(0.55, Math.round(nextScale * 20) / 20));
+        scaleWrapper.style.transform = `scale(${currentScale})`;
+        zoomReadout.textContent = `${Math.round(currentScale * 100)}%`;
+        requestAnimationFrame(drawConnectors);
+      }
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => applyScale(currentScale + 0.1));
+      document.getElementById('btnZoomOut').addEventListener('click', () => applyScale(currentScale - 0.1));
+      document.getElementById('btnZoomReset').addEventListener('click', () => applyScale(1));
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      // ==================== INITIALIZE ====================
+      window.addEventListener('resize', () => {
+        if (currentView === 'desktop') requestAnimationFrame(drawConnectors);
+      });
+
+      window.addEventListener('load', () => {
+        markTier4Indicators();
+        renderTree('');
+        setView(currentView);
+      });
+    })();
+  </script>
 </body>
 </html>
