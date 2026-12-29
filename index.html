@@ -39,7 +39,6 @@ body.desktop-mode .desktop-only{display:block!important}
 .mob-title{text-align:center;font-size:17px;font-weight:700;color:#1e293b;margin-bottom:2px}
 .mob-sub{text-align:center;font-size:11px;color:#94a3b8;margin-bottom:16px}
 .tree{position:relative;padding-left:0}
-.tree-level{position:relative}
 .tnode{position:relative;margin-bottom:10px}
 .tnode-inner{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .tnode-inner:active{background:#f8fafc}
@@ -73,8 +72,6 @@ body.desktop-mode .desktop-only{display:block!important}
 .modal-list{list-style:none}
 .modal-list li{font-size:13px;color:#334155;line-height:1.55;padding:7px 0 7px 16px;position:relative;border-bottom:1px solid #f8fafc}
 .modal-list li::before{content:"";position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:#93c5fd}
-.modal-list li.sub{color:#64748b;font-size:12px;padding-left:26px}
-.modal-list li.sub::before{background:#cbd5e1;width:4px;height:4px;top:13px;left:14px}
 .modal-empty{font-size:13px;color:#94a3b8;text-align:center;padding:20px 0}
 
 @media print{
@@ -84,11 +81,11 @@ body.desktop-mode .desktop-only{display:block!important}
 }
 </style>
 </head>
-<body class="desktop-mode">
+<body class="mobile-mode">
 
 <div id="topbar">
   <span class="brand">組織架構</span>
-  <button id="modeToggle">切換手機版</button>
+  <button id="modeToggle">切換電腦版</button>
 </div>
 
 <div id="wrap">
@@ -301,7 +298,7 @@ function initMode(){
   if(saved === 'mobile' || saved === 'desktop'){
     applyMode(saved);
   }else{
-    applyMode(window.innerWidth <= 820 ? 'mobile' : 'desktop');
+    applyMode('mobile');   /* 預設手機版 */
   }
 }
 
@@ -332,52 +329,46 @@ function renderDesktop(){
   box.style.transform = 'scale(1)';
   currentScale = 1;
 
-  const W = 1280, H = 620;
+  const W = 1280, H = 520;
   const svgNS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.setAttribute('xmlns', svgNS);
 
-  // 背景
   const bg = document.createElementNS(svgNS,'rect');
   bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill','#ffffff');
   svg.appendChild(bg);
 
   const rootX = W/2, rootY = 46;
-  const lvl2Y = 170;
-  const lvl3Y = 330;
+  const lvl2Y = 175;
+  const lvl3Y = 340;
 
   const lvl2 = orgData.children;
   const gap2 = W / (lvl2.length + 1);
 
-  // 畫線：根 -> 第二層
   lvl2.forEach((n,i)=>{
     const x = gap2 * (i+1);
-    drawLine(svg, rootX, rootY+38, rootX, lvl2Y-56);
-    drawLine(svg, rootX, lvl2Y-32, x, lvl2Y-32);
-    drawLine(svg, x, lvl2Y-32, x, lvl2Y-18);
+    drawLine(svg, rootX, rootY+29, rootX, lvl2Y-54);
+    drawLine(svg, rootX, lvl2Y-36, x, lvl2Y-36);
+    drawLine(svg, x, lvl2Y-36, x, lvl2Y-26);
   });
 
-  // 根節點
   drawNode(svg, rootX, rootY, orgData.name, orgData.role, true, null);
 
-  // 第二層
   lvl2.forEach((n,i)=>{
     const x = gap2 * (i+1);
     drawNode(svg, x, lvl2Y, n.name, n.role, false, null);
 
-    // 第三層
     const kids = n.children || [];
     if(kids.length){
-      const spanW = Math.min(gap2 * 0.92, 260);
+      const spanW = Math.min(gap2 * 0.95, 280);
       const startX = x - spanW/2;
       const stepX = kids.length > 1 ? spanW/(kids.length-1) : 0;
-      // 垂直線
-      drawLine(svg, x, lvl2Y+18, x, lvl3Y-34);
+      drawLine(svg, x, lvl2Y+26, x, lvl3Y-36);
       kids.forEach((k,j)=>{
         const kx = kids.length > 1 ? startX + stepX*j : x;
-        drawLine(svg, x, lvl3Y-34, kx, lvl3Y-34);
-        drawLine(svg, kx, lvl3Y-34, kx, lvl3Y-18);
+        drawLine(svg, x, lvl3Y-36, kx, lvl3Y-36);
+        drawLine(svg, kx, lvl3Y-36, kx, lvl3Y-26);
         drawNode(svg, kx, lvl3Y, k.name, k.role, false, k.detailKey);
       });
     }
@@ -398,7 +389,7 @@ function drawLine(svg, x1,y1,x2,y2){
 
 function drawNode(svg, cx, cy, name, role, isRoot, detailKey){
   const ns='http://www.w3.org/2000/svg';
-  const w = isRoot ? 180 : 168;
+  const w = isRoot ? 190 : 172;
   const h = isRoot ? 58 : 52;
   const x = cx - w/2, y = cy - h/2;
 
@@ -447,7 +438,6 @@ function renderMobile(){
   const tree = document.getElementById('mobileTree');
   if(!tree) return;
   tree.innerHTML = '';
-
   const rootNode = buildTreeNode(orgData, 0, true);
   tree.appendChild(rootNode);
 }
@@ -502,7 +492,6 @@ function buildTreeNode(node, level, isOpen){
       if(child.children && child.children.length){
         childrenBox.appendChild(buildTreeNode(child, level+1, false));
       }else{
-        // 葉節點
         const leaf = document.createElement('div');
         leaf.className = 'tleaf' + (child.detailKey ? ' clickable' : '');
         const ln = document.createElement('span');
@@ -593,11 +582,10 @@ initMode();
 renderMobile();
 
 window.addEventListener('resize', function(){
-  // 只在未手動設定時跟隨寬度
   let saved = null;
   try{ saved = localStorage.getItem(MODE_KEY); }catch(e){}
   if(!saved){
-    applyMode(window.innerWidth <= 820 ? 'mobile' : 'desktop');
+    applyMode('mobile');   /* 預設手機版 */
   }
 });
 </script>
